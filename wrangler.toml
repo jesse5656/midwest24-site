@@ -1,0 +1,23 @@
+name = "midwest24-site-worker"
+main = "worker.js"
+compatibility_date = "2026-11-18"
+compatibility_flags = ["nodejs_compat"]
+
+[[routes]]
+pattern = "midwest24.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.midwest24.com"
+custom_domain = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true

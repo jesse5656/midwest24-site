@@ -1,0 +1,61 @@
+# Midwest24 website deployment
+
+## Scope
+
+The root website is deployed by the Cloudflare Worker named
+`midwest24-site-worker`. It serves `midwest24.com` and `www.midwest24.com` from
+the repository checkout using the static-assets binding configured in
+`wrangler.toml`.
+
+`worker.js`, `wrangler.toml`, and `.assetsignore` are required release files.
+Do not deploy from this repository without them.
+
+## Public asset boundary
+
+`.assetsignore` excludes governance, documentation, tests, scripts, editable
+brand sources, approval evidence, archives, nested application repositories,
+and local Wrangler state. Public website files include `index.html`, `css/`,
+`js/`, `legal/`, `pages/`, approved delivery assets under `assets/branding/`,
+and published diagram exports.
+
+Review `.assetsignore` whenever a new top-level directory is added. A successful
+upload does not prove that the public asset boundary is safe.
+
+## Pre-deployment validation
+
+From the repository root:
+
+```bash
+python3 scripts/branding/validate_core_product_branding.py
+git diff --check
+git status --short
+```
+
+Confirm that the intended release commit is on Forgejo `main`. Uncommitted
+application or content changes must not be included accidentally.
+
+## Deploy
+
+Use the saved Cloudflare authentication on the release workstation:
+
+```bash
+npx --yes wrangler deploy
+```
+
+Record the Worker version identifier returned by Wrangler.
+
+## Live verification
+
+Verify all of the following after deployment:
+
+- `https://midwest24.com/` returns the intended HTML.
+- Every changed public asset returns successfully and matches its local
+  SHA-256 digest.
+- Replaced paths return `404` after all consumers use the new canonical path.
+- Representative excluded paths from `docs/`, `scripts/`, nested application
+  repositories, and `assets/branding/source/` return `404`.
+- `www.midwest24.com` follows the intended redirect or access policy. Cloudflare
+  Access may respond before the Worker, so report that state separately rather
+  than claiming the Worker redirect was observed.
+
+Do not describe the release as verified live until these checks pass.

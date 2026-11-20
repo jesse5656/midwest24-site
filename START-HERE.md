@@ -185,3 +185,7 @@ assets/branding/README.md
 That document governs canonical editable logo sources, approved exports, production assets, product-specific assets, archived materials, logo update procedures, and branding governance requirements.
 
 Repository work that creates, modifies, deploys, replaces, or archives branding assets must follow `assets/branding/README.md`.
+
+Public website releases must also follow `docs/DEPLOYMENT.md`. That procedure
+defines the Cloudflare Worker configuration, public asset boundary, validation,
+deployment command, and live verification requirements.
