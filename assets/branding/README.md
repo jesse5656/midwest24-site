@@ -36,8 +36,6 @@ assets/branding/
 ├── logos/
 ├── products/
 ├── reference/
-├── releases/
-│   └── README.md
 ├── source/
 │   ├── midwest24-logo-master.svg
 │   └── editable XCF source files
@@ -152,9 +150,10 @@ Each application has one canonical mark in `logos/`. The files under
 not alternate masters. A browser package may legitimately contain 16, 32, 180,
 192, and 512 pixel PNG files, an ICO file, and a web manifest.
 
-`releases/README.md` records approved release dates, canonical paths, hashes,
-and review evidence. Dated release folders do not retain byte-identical copies
-of canonical images. Git history preserves the previously published binaries.
+`reference/release-register.md` records approved release dates, canonical
+paths, hashes, and review evidence. The active tree does not retain
+byte-identical release copies of canonical images. Git history preserves the
+previously published binaries.
 
 ### Internal application launcher icons
 
@@ -520,7 +519,7 @@ Rebuild and publication details are recorded in
 
 The original dated PNG was published through the existing `midwest24-site`
 Cloudflare Pages project. That historical URL and its hash are recorded in
-`releases/README.md`. Future publication must use the canonical path above and
+`reference/release-register.md`. Future publication must use the canonical path above and
 verify the served bytes before changing the Authentik mapping. The Curriculum
 launcher must use the existing **Midwest24 Core Coaching Participants** group
 and direct users to `https://curriculum.midwest24.com/`; it must not change

@@ -52,7 +52,7 @@ commit `343e7fa`; the live bytes match the reviewed release SHA-256
 `cd980ca1173d4e9d6c80bd0fb9ae0c9d6844fcfbdc2cfced25d6ca76f16ee667`.
 
 The repository now keeps that hash and publication record in
-`../releases/README.md` and keeps the image once at its canonical `logos/`
+`../reference/release-register.md` and keeps the image once at its canonical `logos/`
 path. Future deployments must publish the canonical path and update consumers
 before removing the historical public URL.
 

@@ -164,16 +164,15 @@ def main() -> None:
             + ", ".join(str(path.relative_to(ROOT)) for path in loose_images)
         )
 
-    release_images = [
+    release_files = [
         path
         for path in (branding / "releases").rglob("*")
         if path.is_file()
-        and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".webp"}
     ]
-    if release_images:
+    if release_files:
         fail(
-            "release folders store metadata, not duplicate image binaries: "
-            + ", ".join(str(path.relative_to(ROOT)) for path in release_images)
+            "release records belong in assets/branding/reference/release-register.md: "
+            + ", ".join(str(path.relative_to(ROOT)) for path in release_files)
         )
 
     misplaced_product_derivatives = [

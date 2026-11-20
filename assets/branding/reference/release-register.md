@@ -1,12 +1,13 @@
 # Midwest24 branding release register
 
-Release folders record dates and approval evidence. Canonical image files live
-once under `../logos/`; this register replaces byte-identical image copies in
-dated folders. Git history retains the former release files and paths.
+This register records release dates and approval evidence. Canonical image
+files live once under `../logos/`; this file replaces byte-identical image
+copies in dated folders. Git history retains the former release files and
+paths.
 
 ## Approved launcher family — 2026-10-29
 
-Reference: `../reference/midwest24-core-launcher-family-approved-2026-10-29.png`
+Reference: `midwest24-core-launcher-family-approved-2026-10-29.png`
 
 | Application | Canonical file | SHA-256 |
 | --- | --- | --- |
@@ -32,10 +33,10 @@ Reference: `../reference/midwest24-core-launcher-family-approved-2026-10-29.png`
 
 | Release | Canonical file | SHA-256 | Review evidence |
 | --- | --- | --- | --- |
-| Workspace, 2026-11-04 | `../logos/midwest24-core-workspace-icon.png` | `537e5333cb5b71096087691bce28494b7fa4da7b2ad804585eec869915a190e0` | `../reference/midwest24-core-launcher-family-workspace-review-20261104.png` |
-| Files, 2026-11-04 | `../logos/midwest24-files-icon.png` | `3d4ae05e325a4666153b40ed7668b5e1b34a79985247b2f0292f764e655025d6` | `../reference/midwest24-core-launcher-family-workspace-files-review-20261104.png` |
-| Records, 2026-11-05 | `../logos/midwest24-core-records-icon.png` | `c13b295eb1dfb5ea478be496e65ed7a817553e9d8fe897b651b8ada3617993dd` | `../reference/midwest24-core-launcher-family-records-review-20261105.png` |
-| Curriculum, 2026-11-20 | `../logos/midwest24-core-curriculum-icon.png` | `cd980ca1173d4e9d6c80bd0fb9ae0c9d6844fcfbdc2cfced25d6ca76f16ee667` | `../reference/midwest24-core-launcher-family-curriculum-review-20261120.png` |
+| Workspace, 2026-11-04 | `../logos/midwest24-core-workspace-icon.png` | `537e5333cb5b71096087691bce28494b7fa4da7b2ad804585eec869915a190e0` | `midwest24-core-launcher-family-workspace-review-20261104.png` |
+| Files, 2026-11-04 | `../logos/midwest24-files-icon.png` | `3d4ae05e325a4666153b40ed7668b5e1b34a79985247b2f0292f764e655025d6` | `midwest24-core-launcher-family-workspace-files-review-20261104.png` |
+| Records, 2026-11-05 | `../logos/midwest24-core-records-icon.png` | `c13b295eb1dfb5ea478be496e65ed7a817553e9d8fe897b651b8ada3617993dd` | `midwest24-core-launcher-family-records-review-20261105.png` |
+| Curriculum, 2026-11-20 | `../logos/midwest24-core-curriculum-icon.png` | `cd980ca1173d4e9d6c80bd0fb9ae0c9d6844fcfbdc2cfced25d6ca76f16ee667` | `midwest24-core-launcher-family-curriculum-review-20261120.png` |
 
 Historical dated URLs may remain in deployed systems until each consumer is
 verified on its canonical `logos/` URL. Do not delete a deployed historical

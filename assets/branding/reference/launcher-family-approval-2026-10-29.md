@@ -52,7 +52,7 @@ This filing does not migrate those CSS values or recolor existing logos.
 Initially filed as approval evidence only. Subsequently, at Jesse's explicit
 request, all 15 icons were extracted without redesign from this sheet and
 published under dated URLs. The approved files are now kept once under
-`assets/branding/logos/`; `assets/branding/releases/README.md` records their
+`assets/branding/logos/`; `assets/branding/reference/release-register.md` records their
 release hashes and the former publication paths. Brand owner: Jesse Russow.
 
 The icon exports are 240 × 240 PNGs with white backgrounds, not transparent
