@@ -23,7 +23,7 @@ Reference: `midwest24-core-launcher-family-approved-2026-10-29.png`
 | Drive | `../logos/midwest24-core-drive-icon.png` | `bbf3dedcc11d4169bf3ef62fa17c6a67db58b648fb50aae4ac4d92de096af945` |
 | Edge | `../logos/midwest24-core-edge-icon.png` | `8ffb7e4b10275fd044c40f2d3085dd2352e7b5d882fea65b54d5333769db68c0` |
 | Enterprise | `../logos/midwest24-core-enterprise-icon.png` | `0cf313d80ae477000987d32139d0d19ef9ad8a2abffe3b3b1ed0e18c55246867` |
-| Identity | `../logos/midwest24-core-identity-icon.png` | `701a76ea79ddaea174c715289bcb69c88e4e2459c0114c0eb92217bbbd79c6c0` |
+| Identity | `../logos/midwest24-core-identity-icon.png` | `2fed62beecd4abd71a6d111224921f3b3120c86cce1510c13d7f52e6b6314f4b` |
 | Institute | `../logos/midwest24-core-institute-icon.png` | `f58e740f6089c431ac7c9d7cebff93d599c43dd883c94f83de17c247d36b405a` |
 | Photos | `../logos/midwest24-core-photos-icon.png` | `33ce3972b3afd31b22151f104aee42b98d165f1d6120d02bb822bbc9138ed7a4` |
 | Sign | `../logos/midwest24-core-sign-icon.png` | `0a2eb802e9a38d737eecbd886c184c113d5cec5f7f46475eef754bea9e1f4e48` |
@@ -37,7 +37,7 @@ Reference: `midwest24-core-launcher-family-approved-2026-10-29.png`
 | Files, 2026-11-04 | `../logos/midwest24-files-icon.png` | `3d4ae05e325a4666153b40ed7668b5e1b34a79985247b2f0292f764e655025d6` | `midwest24-core-launcher-family-workspace-files-review-20261104.png` |
 | Records, 2026-11-05 | `../logos/midwest24-core-records-icon.png` | `c13b295eb1dfb5ea478be496e65ed7a817553e9d8fe897b651b8ada3617993dd` | `midwest24-core-launcher-family-records-review-20261105.png` |
 | Curriculum, 2026-11-20 | `../logos/midwest24-core-curriculum-icon.png` | `cd980ca1173d4e9d6c80bd0fb9ae0c9d6844fcfbdc2cfced25d6ca76f16ee667` | `midwest24-core-launcher-family-curriculum-review-20261120.png` |
-| Identity repair, 2026-11-20 | `../logos/midwest24-core-identity-icon.png` | `701a76ea79ddaea174c715289bcb69c88e4e2459c0114c0eb92217bbbd79c6c0` | Complete eight-product contact sheet reviewed against the approved 2026-10-29 family |
+| Identity approved replacement, 2026-11-20 | `../logos/midwest24-core-identity-icon.png` | `2fed62beecd4abd71a6d111224921f3b3120c86cce1510c13d7f52e6b6314f4b` | User approved supplied artwork; complete eight-product contact sheet reviewed against the approved 2026-10-29 family |
 
 Historical dated URLs may remain in deployed systems until each consumer is
 verified on its canonical `logos/` URL. Do not delete a deployed historical

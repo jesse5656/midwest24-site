@@ -1,36 +1,32 @@
-# Midwest24 Core Identity icon repair — 2026-11-20
+# Midwest24 Core Identity icon replacement — 2026-11-20
 
-The previous Identity image did not visually match the approved Midwest24 Core
-launcher family. It was replaced at the same canonical path with a new Identity
-shield derived from the approved 2026-10-29 family reference.
+The brand owner supplied and approved a replacement Identity shield after
+rejecting the earlier person-only mark. The replacement combines a person,
+keyhole and connected access points while preserving the approved Midwest24
+Core shield construction.
 
-## Design input
+## Source and production record
 
-- Family reference: `../reference/midwest24-core-launcher-family-approved-2026-10-29.png`
-- Product meaning: identity and user access
-- Pictogram: one centered white person, distinct from every other Core product
-- Construction: dimensional navy rim, white inset, blue-to-navy field and
-  upper-left cyan light matching the approved family
-
-The image was generated with the built-in image generation tool. The prompt
-required a matching Core shield, a single white person pictogram, no words or
-letters, and transparency outside the shield. The output was normalized to a
-1024 × 1024 RGBA PNG without changing its composition.
-
-## Production record
-
+- Supplied file: `midwest24-core-identity.png`
+- Supplied dimensions: 1254 × 1254 RGBA
+- Supplied SHA-256: `45dee94df8aa78543bb3f32e193bc56effd9fee068bc635e518fcd1cf9a0c6a2`
 - Canonical file: `../logos/midwest24-core-identity-icon.png`
-- SHA-256: `701a76ea79ddaea174c715289bcb69c88e4e2459c0114c0eb92217bbbd79c6c0`
-- Browser derivatives: rebuilt under `../favicons/identity/` from the canonical
-  icon
-- Review: compared in a complete contact sheet containing all eight governed
-  Core products at normal launcher size
+- Canonical dimensions: 1024 × 1024 RGBA
+- Canonical SHA-256: `2fed62beecd4abd71a6d111224921f3b3120c86cce1510c13d7f52e6b6314f4b`
+
+The supplied artwork was proportionally resized to the established 1024-pixel
+canonical canvas without cropping, recoloring or changing its composition. The
+transparent exterior was preserved. The supplied 1254-pixel file is identified
+by its hash above and is not duplicated in the public asset tree.
+
+## Derivatives and review
+
+The browser package under `../favicons/identity/` was rebuilt from the canonical
+file at 16, 32, 180, 192 and 512 pixels, plus the multi-size ICO. The resulting
+icon was compared in a complete contact sheet containing all eight governed
+Core products at normal launcher size.
 
 ## Publication
 
-Commit `00f0c38` was deployed to the `midwest24.com` Cloudflare Worker as
-version `782c07ed-2874-4fd3-8698-ec769ad38ce2`. The public canonical PNG and
-all six image favicon derivatives were fetched after deployment and matched
-their committed SHA-256 hashes. The obsolete Identity SVG URL continues to
-redirect to the separate Identity login lockup. This generation record remains
-excluded from the public asset surface and returned HTTP 404 as intended.
+Repository and live publication status will be recorded after deployment and
+public hash verification.
