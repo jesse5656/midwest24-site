@@ -138,12 +138,6 @@ or product logos. Browser-size derivatives remain under `assets/branding/favicon
 These application marks must not be treated as substitutes for the canonical
 primary Midwest24 logo.
 
-The current folder does not contain a Command launcher icon. The earlier
-Command PNG was rejected and removed; an approved replacement must be created
-through the governed `midwest24-core-icon-design` skill before the product
-registry validator can pass. Do not restore the rejected PNG or substitute a
-different application's mark.
-
 ### Internal application launcher icons
 
 The Authentik application library also has ten internal application marks:
