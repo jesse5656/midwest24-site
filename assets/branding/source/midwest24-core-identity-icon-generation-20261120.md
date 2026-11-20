@@ -28,5 +28,8 @@ Core products at normal launcher size.
 
 ## Publication
 
-Repository and live publication status will be recorded after deployment and
-public hash verification.
+Commit `45cc161` was deployed to `midwest24.com` as Cloudflare Worker version
+`ad9b6dd6-83b6-409a-b8a8-feca752af35d`. The canonical 1024-pixel icon and all
+six image favicon derivatives were fetched from the public site and matched
+their committed SHA-256 hashes. The obsolete Identity SVG URL continues to
+redirect to the separate Identity login lockup.
