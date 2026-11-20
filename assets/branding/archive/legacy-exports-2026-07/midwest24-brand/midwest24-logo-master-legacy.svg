@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    width="1600"
+    height="900"
+    viewBox="0 0 1600 900">
+
+  <title>Midwest24 Logo</title>
+  <desc>
+    Editable vector reconstruction of the Midwest24 shield-and-wordmark logo.
+  </desc>
+
+  <defs>
+    <!-- Dark blue to cyan brand gradient -->
+    <linearGradient id="brandBlue" x1="0%" y1="25%" x2="100%" y2="75%">
+      <stop offset="0%" stop-color="#002a68"/>
+      <stop offset="42%" stop-color="#005eb8"/>
+      <stop offset="75%" stop-color="#00a8f3"/>
+      <stop offset="100%" stop-color="#00c7ff"/>
+    </linearGradient>
+
+    <!-- Darker shield gradient -->
+    <linearGradient id="shieldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00183f"/>
+      <stop offset="50%" stop-color="#003b83"/>
+      <stop offset="100%" stop-color="#00aef3"/>
+    </linearGradient>
+
+    <!-- Light metallic wordmark gradient -->
+    <linearGradient id="silverText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#f7f9fa"/>
+      <stop offset="100%" stop-color="#c9d0d5"/>
+    </linearGradient>
+
+    <!-- Blue wordmark gradient -->
+    <linearGradient id="numberBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#11c7ff"/>
+      <stop offset="48%" stop-color="#009ae8"/>
+      <stop offset="100%" stop-color="#0064c8"/>
+    </linearGradient>
+
+    <!-- Soft logo glow -->
+    <filter id="blueGlow"
+            x="-80%"
+            y="-80%"
+            width="260%"
+            height="260%">
+      <feGaussianBlur stdDeviation="24" result="blur"/>
+      <feColorMatrix
+          in="blur"
+          type="matrix"
+          values="
+            0 0 0 0 0.00
+            0 0 0 0 0.55
+            0 0 0 0 1.00
+            0 0 0 0.75 0"
+          result="blueBlur"/>
+      <feMerge>
+        <feMergeNode in="blueBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Smaller text shadow -->
+    <filter id="textShadow"
+            x="-30%"
+            y="-50%"
+            width="160%"
+            height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset dx="0" dy="6" result="offsetBlur"/>
+      <feColorMatrix
+          in="offsetBlur"
+          type="matrix"
+          values="
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0.75 0"
+          result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!--
+    Transparent canvas.
+    Add a black rectangle here temporarily when previewing on a dark field:
+
+    <rect width="1600" height="900" fill="#050607"/>
+  -->
+
+  <!-- Shield group -->
+  <g id="shield"
+     transform="translate(800 430)"
+     filter="url(#blueGlow)">
+
+    <!-- Top roof / shield crown -->
+    <path
+        id="shield-crown"
+        d="
+          M -250 -140
+          L 0 -275
+          L 250 -140
+          L 250 -58
+          L 205 -58
+          L 205 -115
+          L 0 -224
+          L -205 -115
+          L -205 -58
+          L -250 -58
+          Z"
+        fill="url(#shieldDark)"
+        stroke="#0279d7"
+        stroke-width="3"
+        stroke-linejoin="round"/>
+
+    <!-- Lower outer shield -->
+    <path
+        id="shield-lower"
+        d="
+          M -225 65
+          C -205 205 -125 305 0 365
+          C 125 305 205 205 225 65
+          L 173 65
+          C 153 172 94 252 0 306
+          C -94 252 -153 172 -173 65
+          Z"
+        fill="url(#shieldDark)"
+        stroke="#0279d7"
+        stroke-width="3"
+        stroke-linejoin="round"/>
+
+    <!-- Central lower shield panel -->
+    <path
+        id="shield-center-panel"
+        d="
+          M 0 65
+          L 118 65
+          C 99 157 60 224 0 263
+          Z"
+        fill="url(#brandBlue)"
+        stroke="#008fdc"
+        stroke-width="2"
+        stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g id="wordmark"
+     transform="translate(800 470)"
+     filter="url(#textShadow)">
+
+    <text
+        id="midwest-text"
+        x="-8"
+        y="0"
+        text-anchor="end"
+        dominant-baseline="middle"
+        font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
+        font-size="154"
+        font-weight="700"
+        letter-spacing="-8"
+        fill="url(#silverText)"
+        stroke="#7a848b"
+        stroke-width="2">
+      Midwest
+    </text>
+
+    <text
+        id="number-text"
+        x="-3"
+        y="0"
+        text-anchor="start"
+        dominant-baseline="middle"
+        font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
+        font-size="154"
+        font-weight="700"
+        letter-spacing="-9"
+        fill="url(#numberBlue)"
+        stroke="#0069aa"
+        stroke-width="2">
+      24
+    </text>
+  </g>
+
+</svg>
