@@ -51,14 +51,17 @@ This filing does not migrate those CSS values or recolor existing logos.
 
 Initially filed as approval evidence only. Subsequently, at Jesse's explicit
 request, all 15 icons were extracted without redesign from this sheet and
-published under `assets/branding/releases/approved-20261029/`. All 15 Authentik
-application mappings now use these versioned files. Brand owner: Jesse Russow.
+published under dated URLs. The approved files are now kept once under
+`assets/branding/logos/`; `assets/branding/releases/README.md` records their
+release hashes and the former publication paths. Brand owner: Jesse Russow.
 
 The icon exports are 240 × 240 PNGs with white backgrounds, not transparent
-masters. `scripts/branding/export_approved_20261029.sh` reproduces the crops and
-review sheet using ImageMagick. The approved original remains unchanged.
+masters. `scripts/branding/export_approved_20261029.sh` creates temporary crops
+for visual review using ImageMagick. Its output is not byte-identical to the
+approved canonical files and must not overwrite them. The approved original
+remains unchanged.
 
-The Identity logo uses `identity-logo.svg` in that same release. It embeds the
+The Identity logo uses `logos/midwest24-core-identity-icon.svg`. It embeds the
 existing approved logo over a white backing, preserving its colors and avoiding
 navy-on-dark contrast and transparent-edge artifacts. It does not force users
 into light mode. `scripts/branding/build_identity_logo_wrapper.py` builds it.
@@ -73,7 +76,7 @@ implemented in the SVG; a dark-mode login session still needs visual confirmatio
 
 Open the application library again to load its current mappings. Each of the
 15 tiles should use the shaded blue family shown above. In System > Brands,
-the default brand logo should end with `approved-20261029/identity-logo.svg`.
+the default brand logo should resolve to the approved Identity mark.
 Do not change application access policies or provider settings to change icons.
 
 The pre-change mapping record is retained on TrueNAS at

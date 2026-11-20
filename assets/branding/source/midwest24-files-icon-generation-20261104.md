@@ -9,7 +9,8 @@ Quantum upgrade left the application without a configured icon.
 
 - Approved family: `../reference/midwest24-core-launcher-family-approved-2026-10-29.png`
 - Full review: `../reference/midwest24-core-launcher-family-workspace-files-review-20261104.png`
-- Production export: `../releases/workspace-files-20261104/midwest24-files.png`
+- Canonical mark: `../logos/midwest24-files-icon.png`
+- Release evidence: `../releases/README.md`
 
 ## Generated source
 

@@ -36,7 +36,7 @@ inkscape assets/branding/source/midwest24-core-curriculum-icon.svg \
 
 convert assets/branding/logos/midwest24-core-curriculum-icon.png \
   -resize 240x240 \
-  assets/branding/releases/curriculum-20261120/midwest24-core-curriculum.png
+  /tmp/midwest24-core-curriculum-review.png
 ```
 
 The complete contact sheet is assembled from the 15 approved October 29
@@ -45,11 +45,16 @@ Curriculum mark enlarged and at 240-pixel launcher size before publishing.
 
 ## Publication boundary
 
-The icon is published from the governed Cloudflare Pages project at
+The original dated icon was published from the governed Cloudflare Pages project at
 `https://midwest24-site.pages.dev/assets/branding/releases/curriculum-20261120/midwest24-core-curriculum.png`.
 Production deployment `783a189f-fad0-4cfa-837e-f42958d382bf` serves source
 commit `343e7fa`; the live bytes match the reviewed release SHA-256
 `cd980ca1173d4e9d6c80bd0fb9ae0c9d6844fcfbdc2cfced25d6ca76f16ee667`.
+
+The repository now keeps that hash and publication record in
+`../releases/README.md` and keeps the image once at its canonical `logos/`
+path. Future deployments must publish the canonical path and update consumers
+before removing the historical public URL.
 
 The main `midwest24.com` hostname currently uses a separate Worker asset
 bundle and did not yet serve this new file during publication. Authentik

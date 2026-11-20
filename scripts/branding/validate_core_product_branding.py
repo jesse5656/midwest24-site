@@ -149,6 +149,52 @@ def main() -> None:
                 f"still exists: {old}"
             )
 
+    branding = ROOT / "assets/branding"
+
+    loose_images = [
+        path
+        for path in branding.iterdir()
+        if path.is_file()
+        and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".webp"}
+    ]
+    if loose_images:
+        fail(
+            "image files must be filed under source, exports, logos, "
+            "products, favicons, reference, or archive: "
+            + ", ".join(str(path.relative_to(ROOT)) for path in loose_images)
+        )
+
+    release_images = [
+        path
+        for path in (branding / "releases").rglob("*")
+        if path.is_file()
+        and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".webp"}
+    ]
+    if release_images:
+        fail(
+            "release folders store metadata, not duplicate image binaries: "
+            + ", ".join(str(path.relative_to(ROOT)) for path in release_images)
+        )
+
+    misplaced_product_derivatives = [
+        path
+        for path in (branding / "products").iterdir()
+        if path.is_file()
+        and (
+            "favicon" in path.name
+            or "apple-touch" in path.name
+            or "android-chrome" in path.name
+        )
+    ]
+    if misplaced_product_derivatives:
+        fail(
+            "browser derivatives belong under assets/branding/favicons: "
+            + ", ".join(
+                str(path.relative_to(ROOT))
+                for path in misplaced_product_derivatives
+            )
+        )
+
     for relative, expected_hash in (
         PRODUCT_HASHES.items()
     ):

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This directory contains the canonical brand sources, current exports, production assets, product-specific assets, icons, and archived branding materials for Midwest24 and its approved product brands.
+This directory contains the canonical brand sources, current exports, production assets, product wordmarks, application marks, browser derivatives, release records, and archived branding materials for Midwest24 and its approved product brands.
 
 This structure exists to:
 
@@ -27,13 +27,17 @@ assets/branding/
 │       ├── midwest24-logo.svg
 │       ├── midwest24-logo.pdf
 │       └── png/
-│           ├── midwest24-logo-2048.png
 │           ├── midwest24-logo-1024.png
 │           ├── midwest24-logo-512.png
 │           └── midwest24-logo-256.png
 ├── favicons/
+│   ├── midwest24/
+│   └── <application>/
 ├── logos/
 ├── products/
+├── reference/
+├── releases/
+│   └── README.md
 ├── source/
 │   ├── midwest24-logo-master.svg
 │   └── editable XCF source files
@@ -72,7 +76,6 @@ The approved current export set is:
 ```text
 assets/branding/exports/current/midwest24-logo.svg
 assets/branding/exports/current/midwest24-logo.pdf
-assets/branding/exports/current/png/midwest24-logo-2048.png
 assets/branding/exports/current/png/midwest24-logo-1024.png
 assets/branding/exports/current/png/midwest24-logo-512.png
 assets/branding/exports/current/png/midwest24-logo-256.png
@@ -108,6 +111,12 @@ Actively used product assets are stored in:
 assets/branding/products/
 ```
 
+This directory contains horizontal product wordmarks, website lockups, and the
+public product registry. It must not contain standalone launcher icons,
+favicons, editable source files, approval sheets, or dated release copies.
+The word `logo` in these filenames means a full wordmark or lockup; the
+standalone application marks belong in `logos/`.
+
 ### Midwest24 Core Coaching
 
 The Coaching product lockups use the dedicated Coaching whistle mark; it is a
@@ -137,6 +146,15 @@ This folder contains the approved Core application marks used as launcher icons
 or product logos. Browser-size derivatives remain under `assets/branding/favicons/`.
 These application marks must not be treated as substitutes for the canonical
 primary Midwest24 logo.
+
+Each application has one canonical mark in `logos/`. The files under
+`favicons/<application>/` are generated browser derivatives at required sizes,
+not alternate masters. A browser package may legitimately contain 16, 32, 180,
+192, and 512 pixel PNG files, an ICO file, and a web manifest.
+
+`releases/README.md` records approved release dates, canonical paths, hashes,
+and review evidence. Dated release folders do not retain byte-identical copies
+of canonical images. Git history preserves the previously published binaries.
 
 ### Internal application launcher icons
 
@@ -430,7 +448,6 @@ PNG exports should use:
 Current standard PNG sizes:
 
 ```text
-2048 px
 1024 px
 512 px
 256 px
@@ -458,12 +475,11 @@ Only commit branding changes after governance validation passes.
 
 ## Workspace and Files launcher release — 2026-11-04
 
-`releases/workspace-files-20261104/` contains the versioned 240 × 240 PNG
-exports used by Authentik for **Midwest24 Core Workspace** and **Midwest24
-Files**. The Workspace export is the approved Core Workspace icon. The Files
-export adds a distinct folder-and-document pictogram in the approved Core
-shield family after the Files Quantum upgrade left its Authentik tile without a
-`meta_icon` value.
+The approved **Midwest24 Core Workspace** and **Midwest24 Files** marks are
+`logos/midwest24-core-workspace-icon.png` and
+`logos/midwest24-files-icon.png`. The Files mark adds a distinct
+folder-and-document pictogram in the approved Core shield family after the
+Files Quantum upgrade left its Authentik tile without a `meta_icon` value.
 
 The complete seventeen-icon visual review is retained at
 `reference/midwest24-core-launcher-family-workspace-files-review-20261104.png`.
@@ -474,8 +490,8 @@ their Authentik mappings are changed.
 
 ## Records launcher release — 2026-11-05
 
-`releases/records-20261105/midwest24-core-records.png` is the versioned 240 ×
-240 launcher export for **Midwest24 Core Records**. It uses a distinct
+`logos/midwest24-core-records-icon.png` is the canonical launcher mark for
+**Midwest24 Core Records**. It uses a distinct
 two-drawer records-cabinet pictogram for the financial-records and evidence
 workspace implemented with Paperless-ngx. The full visual review is retained
 at `reference/midwest24-core-launcher-family-records-review-20261105.png`; its
@@ -483,34 +499,32 @@ generation and review record is
 `source/midwest24-core-records-icon-generation-20261105.md`.
 
 The approved asset must be published to the existing static asset location
-before its Authentik mapping is changed. The canonical application icon is
-`logos/midwest24-core-records-icon.png`; it is copied from the dated release
-asset and is the source for both Authentik and the Records application logo.
+before its Authentik mapping is changed. It is the source for both Authentik
+and the Records application logo.
 The application route and access controls remain separate deployment steps.
 
 ## Curriculum launcher release — 2026-11-20
 
-`releases/curriculum-20261120/midwest24-core-curriculum.png` is the versioned
-240 × 240 launcher export for **Midwest24 Core Curriculum**. Its open-book and
+`logos/midwest24-core-curriculum-icon.png` is the canonical launcher mark for
+**Midwest24 Core Curriculum**. Its open-book and
 three-stage learning-path pictogram distinguishes the simple static reading
 copy from Coaching/Moodle, Documents, Institute, Files, and Records while
 retaining the approved dimensional Core shield.
 
 The editable source is
-`source/midwest24-core-curriculum-icon.svg`; the canonical 1024 × 1024 PNG is
-`logos/midwest24-core-curriculum-icon.png`; and the complete nineteen-icon
+`source/midwest24-core-curriculum-icon.svg`, and the complete nineteen-icon
 visual review is
 `reference/midwest24-core-launcher-family-curriculum-review-20261120.png`.
 Rebuild and publication details are recorded in
 `source/midwest24-core-curriculum-icon-generation-20261120.md`.
 
-The versioned PNG is published through the existing `midwest24-site` Cloudflare
-Pages project. Authentik uses the stable project URL because the separate
-`midwest24.com` Worker asset bundle did not yet contain this release. The
-Curriculum launcher must use the existing **Midwest24 Core Coaching
-Participants** group and direct users to `https://curriculum.midwest24.com/`;
-it must not change Moodle's Coaching tile, the Cloudflare Access policy, or
-curriculum content.
+The original dated PNG was published through the existing `midwest24-site`
+Cloudflare Pages project. That historical URL and its hash are recorded in
+`releases/README.md`. Future publication must use the canonical path above and
+verify the served bytes before changing the Authentik mapping. The Curriculum
+launcher must use the existing **Midwest24 Core Coaching Participants** group
+and direct users to `https://curriculum.midwest24.com/`; it must not change
+Moodle's Coaching tile, the Cloudflare Access policy, or curriculum content.
 
 ---
 

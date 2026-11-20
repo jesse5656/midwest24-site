@@ -9,7 +9,8 @@ financial-records and evidence workspace implemented with Paperless-ngx.
 
 - Approved family: `../reference/midwest24-core-launcher-family-approved-2026-10-29.png`
 - Complete review: `../reference/midwest24-core-launcher-family-records-review-20261105.png`
-- Versioned export: `../releases/records-20261105/midwest24-core-records.png`
+- Canonical mark: `../logos/midwest24-core-records-icon.png`
+- Release evidence: `../releases/README.md`
 
 ## Design and review
 
