@@ -26,5 +26,11 @@ letters, and transparency outside the shield. The output was normalized to a
 - Review: compared in a complete contact sheet containing all eight governed
   Core products at normal launcher size
 
-The canonical file and browser derivatives are repository assets until the site
-deployment is completed and their public hashes are verified.
+## Publication
+
+Commit `00f0c38` was deployed to the `midwest24.com` Cloudflare Worker as
+version `782c07ed-2874-4fd3-8698-ec769ad38ce2`. The public canonical PNG and
+all six image favicon derivatives were fetched after deployment and matched
+their committed SHA-256 hashes. The obsolete Identity SVG URL continues to
+redirect to the separate Identity login lockup. This generation record remains
+excluded from the public asset surface and returned HTTP 404 as intended.
