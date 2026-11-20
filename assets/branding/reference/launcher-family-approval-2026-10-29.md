@@ -61,10 +61,13 @@ for visual review using ImageMagick. Its output is not byte-identical to the
 approved canonical files and must not overwrite them. The approved original
 remains unchanged.
 
-The Identity logo uses `logos/midwest24-core-identity-icon.svg`. It embeds the
-existing approved logo over a white backing, preserving its colors and avoiding
-navy-on-dark contrast and transparent-edge artifacts. It does not force users
-into light mode. `scripts/branding/build_identity_logo_wrapper.py` builds it.
+The canonical Identity application mark is
+`logos/midwest24-core-identity-icon.png`. The separate Authentik login-brand
+lockup is `products/midwest24-core-identity-login-logo.svg`; it embeds the
+existing approved wordmark over a white backing, preserving its colors and
+avoiding navy-on-dark contrast and transparent-edge artifacts. It does not
+force users into light mode. `scripts/branding/build_identity_logo_wrapper.py`
+builds the login lockup.
 
 Cloudflare Pages deployment: `d1d9f78a.midwest24-site.pages.dev`.
 All 16 files were fetched from `midwest24.com` and SHA-256 matched locally.

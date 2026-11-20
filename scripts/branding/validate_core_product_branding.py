@@ -65,7 +65,7 @@ PRODUCT_HASHES = {
     "assets/branding/products/midwest24-core-drive-logo-light.png": "7ee219b2659736688ede3dc287f3a2cf66c7bdbda408774ad731e3eb162a6db0",
     "assets/branding/logos/midwest24-core-board-icon.png": "4aa9c927e40baf7b7cbce3f7ab9986ef32a7763c1ec7c0565ce1adf189f2584c",
     "assets/branding/products/midwest24-core-board-logo-light.png": "8b9912e73cd39ff682e9f055695cb52d709a86a15b9cc50bb6d59dc0e533f1b6",
-    "assets/branding/logos/midwest24-core-identity-icon.svg": "7254c5acf2dc92502b81c040a67609ccae8b5bd08715e63df4c8ff84a5dadfe6",
+    "assets/branding/logos/midwest24-core-identity-icon.png": "70fe4085b4f018f5b0d0df853569cb13d8dc22cf6e29032479394cce6ef54ac6",
     "assets/branding/products/midwest24-core-identity-logo-light.png": "c564251a535577e572fe9d6dd408f1c113fa9960b7afacc8e1050901b457866e",
     "assets/branding/logos/midwest24-core-documents-icon.png": "eac0ab0dcce4d6d06d5dd474f16b4fdd72bc7d0725a8c5677a38e155d02f40b3",
     "assets/branding/products/midwest24-core-documents-logo-light.png": "5a8a1ef2db1dcfcee854a1783c1e453859940869c3dc6e8894634bd46a7ce7ac",
@@ -81,6 +81,7 @@ PRODUCT_HASHES = {
 
 SURFACE_HASHES = {
     "assets/branding/backgrounds/midwest24-core-identity-background.png": "40ff2c007e7dc948d2c538c58544c73d8873c1d34760d0294dde19b69afd4b93",
+    "assets/branding/products/midwest24-core-identity-login-logo.svg": "7254c5acf2dc92502b81c040a67609ccae8b5bd08715e63df4c8ff84a5dadfe6",
     "assets/branding/website/midwest24-core-logo-light-glow-footer.png": "bec4c3e4920a4ed4f4a3e8c165dc10c35d246a9c547b2b98711c9b085a19d971",
     "assets/branding/website/midwest24-core-logo-light-glow.png": "3b6975e0c3fe597d4f39365f1009c14df74fab45ba12b297e2badfc24c9a358a",
     "assets/branding/website/midwest24-core-logo-light.png": "f9a8d0579947a2a6d3073b08c7b10e09755701fe77317821b2132540c2913709",
@@ -209,6 +210,7 @@ def main() -> None:
         "midwest24-core-coaching-logo-light.png",
         "midwest24-core-coaching-logo.png",
         "midwest24-core-enterprise-logo-light.png",
+        "midwest24-core-identity-login-logo.svg",
         "midwest24-core-products.json",
     }
     actual_product_files = {
@@ -265,6 +267,17 @@ def main() -> None:
         logo = ROOT / product["logo"]
         icon = ROOT / product["icon"]
         fdir = ROOT / product["favicon_dir"]
+
+        expected_icon = (
+            branding
+            / "logos"
+            / f"midwest24-core-{product['key']}-icon.png"
+        )
+        if icon != expected_icon:
+            fail(
+                f"{product['key']}: canonical icon must be "
+                f"{expected_icon.relative_to(ROOT)}; found {product['icon']}"
+            )
 
         if not logo.is_file():
             fail(

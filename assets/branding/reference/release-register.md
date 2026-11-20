@@ -23,7 +23,7 @@ Reference: `midwest24-core-launcher-family-approved-2026-10-29.png`
 | Drive | `../logos/midwest24-core-drive-icon.png` | `bbf3dedcc11d4169bf3ef62fa17c6a67db58b648fb50aae4ac4d92de096af945` |
 | Edge | `../logos/midwest24-core-edge-icon.png` | `8ffb7e4b10275fd044c40f2d3085dd2352e7b5d882fea65b54d5333769db68c0` |
 | Enterprise | `../logos/midwest24-core-enterprise-icon.png` | `0cf313d80ae477000987d32139d0d19ef9ad8a2abffe3b3b1ed0e18c55246867` |
-| Identity | `../logos/midwest24-core-identity-icon.svg` | `7254c5acf2dc92502b81c040a67609ccae8b5bd08715e63df4c8ff84a5dadfe6` |
+| Identity | `../logos/midwest24-core-identity-icon.png` | `70fe4085b4f018f5b0d0df853569cb13d8dc22cf6e29032479394cce6ef54ac6` |
 | Institute | `../logos/midwest24-core-institute-icon.png` | `f58e740f6089c431ac7c9d7cebff93d599c43dd883c94f83de17c247d36b405a` |
 | Photos | `../logos/midwest24-core-photos-icon.png` | `33ce3972b3afd31b22151f104aee42b98d165f1d6120d02bb822bbc9138ed7a4` |
 | Sign | `../logos/midwest24-core-sign-icon.png` | `0a2eb802e9a38d737eecbd886c184c113d5cec5f7f46475eef754bea9e1f4e48` |

@@ -7,6 +7,23 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    const brandingRedirects = new Map([
+      [
+        "/assets/branding/logos/midwest24-core-identity-icon.svg",
+        "/assets/branding/products/midwest24-core-identity-login-logo.svg",
+      ],
+      [
+        "/assets/branding/releases/approved-20261029/identity-logo.svg",
+        "/assets/branding/products/midwest24-core-identity-login-logo.svg",
+      ],
+    ]);
+    const brandingTarget = brandingRedirects.get(url.pathname);
+
+    if (brandingTarget) {
+      url.pathname = brandingTarget;
+      return Response.redirect(url.toString(), 301);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };

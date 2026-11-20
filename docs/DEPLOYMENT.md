@@ -52,6 +52,8 @@ Verify all of the following after deployment:
 - Every changed public asset returns successfully and matches its local
   SHA-256 digest.
 - Replaced paths return `404` after all consumers use the new canonical path.
+- Compatibility redirects for renamed public brand assets return `301` to the
+  documented canonical path.
 - Representative excluded paths from `docs/`, `scripts/`, nested application
   repositories, and `assets/branding/source/` return `404`.
 - `www.midwest24.com` follows the intended redirect or access policy. Cloudflare

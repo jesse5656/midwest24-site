@@ -118,6 +118,13 @@ or dated release copies.
 The word `logo` in these filenames means a full wordmark or lockup; the
 standalone application marks belong in `logos/`.
 
+The Identity application uses two distinct assets:
+
+- `logos/midwest24-core-identity-icon.png` is the canonical 1024 × 1024
+  application icon.
+- `products/midwest24-core-identity-login-logo.svg` is the wide, white-backed
+  Authentik login-brand lockup. It is not an application icon.
+
 ## Backgrounds
 
 Approved application backgrounds are stored in:
