@@ -61,21 +61,21 @@ PNG_SIZES = {
 }
 
 PRODUCT_HASHES = {
-    "assets/branding/icons/midwest24-core-drive-icon.png": "17d46bbfeef19d9f978e269eba4d13e3b5eb675b1a622788077bd9e9d3dc2131",
+    "assets/branding/logos/midwest24-core-drive-icon.png": "bbf3dedcc11d4169bf3ef62fa17c6a67db58b648fb50aae4ac4d92de096af945",
     "assets/branding/products/midwest24-core-drive-logo-light.png": "7ee219b2659736688ede3dc287f3a2cf66c7bdbda408774ad731e3eb162a6db0",
-    "assets/branding/icons/midwest24-core-board-icon.png": "19bd488b1061d1326f79ebf2af78d91a059c50524e4725eacd32f26e5c496d73",
+    "assets/branding/logos/midwest24-core-board-icon.png": "4aa9c927e40baf7b7cbce3f7ab9986ef32a7763c1ec7c0565ce1adf189f2584c",
     "assets/branding/products/midwest24-core-board-logo-light.png": "8b9912e73cd39ff682e9f055695cb52d709a86a15b9cc50bb6d59dc0e533f1b6",
-    "assets/branding/icons/midwest24-core-identity-icon.png": "70fe4085b4f018f5b0d0df853569cb13d8dc22cf6e29032479394cce6ef54ac6",
+    "assets/branding/logos/midwest24-core-identity-icon.png": "45dee94df8aa78543bb3f32e193bc56effd9fee068bc635e518fcd1cf9a0c6a2",
     "assets/branding/products/midwest24-core-identity-logo-light.png": "c564251a535577e572fe9d6dd408f1c113fa9960b7afacc8e1050901b457866e",
-    "assets/branding/icons/midwest24-core-documents-icon.png": "12563acbcf7947baf376226a11306efef4c3093d08485c9dbb8b252b384458eb",
+    "assets/branding/logos/midwest24-core-documents-icon.png": "eac0ab0dcce4d6d06d5dd474f16b4fdd72bc7d0725a8c5677a38e155d02f40b3",
     "assets/branding/products/midwest24-core-documents-logo-light.png": "5a8a1ef2db1dcfcee854a1783c1e453859940869c3dc6e8894634bd46a7ce7ac",
-    "assets/branding/icons/midwest24-core-vault-icon.png": "c41fcfd0fb03d557e8f17efa294408ee2183de2b773e3f315e5f112fbea1e2de",
+    "assets/branding/logos/midwest24-core-vault-icon.png": "2bf24a82568cee7e6e597dfdb52d38839a026b61c06243de4f67b41f078a08ac",
     "assets/branding/products/midwest24-core-vault-logo-light.png": "ca3bbb7286326a86c160f12368c39aabf0c12fcd528c9d951468b27647a7532e",
-    "assets/branding/icons/midwest24-core-institute-icon.png": "3ddd74c33b1aaad682c25f4cdb84b7253a21aad0c139f38b1a676e971c85bfb3",
+    "assets/branding/logos/midwest24-core-institute-icon.png": "f58e740f6089c431ac7c9d7cebff93d599c43dd883c94f83de17c247d36b405a",
     "assets/branding/products/midwest24-core-institute-logo-light.png": "08a7cf98c2dac221259b3f7d3646ad608d124dbc04c43c5663ea88391e5e0586",
-    "assets/branding/icons/midwest24-core-command-icon.png": "9c8a7e26d6c76c062659a84942fc8fe0c0dcda37f9cebb534749548148b8e0be",
+    "assets/branding/logos/midwest24-core-command-icon.png": "9c8a7e26d6c76c062659a84942fc8fe0c0dcda37f9cebb534749548148b8e0be",
     "assets/branding/products/midwest24-core-command-logo-light.png": "7fc9449f799537941d33b1b508279ba0d3b8918d8e547f312210dd6f4245e934",
-    "assets/branding/icons/midwest24-core-convert-icon.png": "3ca402b64e92d27175d6775681abfb61bd30f5aa3b0538d70be147231311cde3",
+    "assets/branding/logos/midwest24-core-convert-icon.png": "804488b401e589d2f7da52709c54bcbaedeb1a4b5038f2500b237b727b0d4053",
     "assets/branding/products/midwest24-core-convert-logo-light.png": "b470f690f7c6db06b1a0014559c90c5f6a72586a9b66a080f04d72e53400a261"
 }
 
@@ -140,7 +140,7 @@ def main() -> None:
         "midwest-24-core-command-logo.png",
 
         ROOT
-        / "assets/branding/icons/"
+        / "assets/branding/logos/"
         "midwest-24-core-command-icon.png",
     ):
         if old.exists():

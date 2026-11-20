@@ -31,10 +31,10 @@ From the `midwest24-site` repository root:
 ```bash
 inkscape assets/branding/source/midwest24-core-curriculum-icon.svg \
   --export-type=png \
-  --export-filename=assets/branding/icons/midwest24-core-curriculum-icon.png \
+  --export-filename=assets/branding/logos/midwest24-core-curriculum-icon.png \
   --export-width=1024 --export-height=1024
 
-convert assets/branding/icons/midwest24-core-curriculum-icon.png \
+convert assets/branding/logos/midwest24-core-curriculum-icon.png \
   -resize 240x240 \
   assets/branding/releases/curriculum-20261120/midwest24-core-curriculum.png
 ```

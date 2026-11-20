@@ -32,7 +32,7 @@ assets/branding/
 │           ├── midwest24-logo-512.png
 │           └── midwest24-logo-256.png
 ├── favicons/
-├── icons/
+├── logos/
 ├── products/
 ├── source/
 │   ├── midwest24-logo-master.svg
@@ -125,15 +125,24 @@ Assets that are no longer approved or actively used must be moved to the appropr
 
 ---
 
-## Icons
+## Logos and application marks
 
-Application, service, and product icons are stored in:
+Usable application, service, and product artwork is stored in one folder:
 
 ```text
-assets/branding/icons/
+assets/branding/logos/
 ```
 
-Icons are separate production assets and must not be treated as substitutes for the canonical primary logo.
+This folder contains the approved Core application marks used as launcher icons
+or product logos. Browser-size derivatives remain under `assets/branding/favicons/`.
+These application marks must not be treated as substitutes for the canonical
+primary Midwest24 logo.
+
+The current folder does not contain a Command launcher icon. The earlier
+Command PNG was rejected and removed; an approved replacement must be created
+through the governed `midwest24-core-icon-design` skill before the product
+registry validator can pass. Do not restore the rejected PNG or substitute a
+different application's mark.
 
 ### Internal application launcher icons
 
@@ -153,7 +162,7 @@ The Authentik application library also has ten internal application marks:
   used by the protected Moodle-mirrored reading site at
   `curriculum.midwest24.com`
 
-They live in `assets/branding/icons/` as `midwest24-core-<name>-icon.png` and
+They live in `assets/branding/logos/` as `midwest24-core-<name>-icon.png` and
 use the approved Core-family shield construction: dimensional navy edge, smooth
 white inset, shaded royal-blue/navy field with an upper-left cyan highlight,
 and a distinct white pictogram. They are launcher artwork
@@ -177,19 +186,20 @@ work; filing the sheet does not replace the live icons.
 
 The internal PWA at `app.midwest24.com` is named **Midwest24 Core Workspace**.
 Its distinct shield-and-four-tile icon is stored at
-`assets/branding/icons/midwest24-core-workspace-icon.png`. The generation
+`assets/branding/logos/midwest24-core-workspace-icon.png`. The generation
 record and review contact sheet are stored with the branding sources. This
 asset is not an Enterprise icon, a MIDWESTGuard public-site mark, or an
 Authentik application mapping. It must be deliberately added to the PWA build
 and verified at the served hostname before it is described as live.
 
-Reusable branding source belongs in the established dedicated repository:
-`/home/jesse/Documents/Projects/mwg-ai-skills/skills/`.
-Use `midwest24-midwestguard-branding` for shared branding and
-`midwest24-core-icon-design` for Core launcher work. Website-repository copies
-are superseded filing copies, not the maintained skill source. Personal copies
-exist under `/home/jesse/.codex/skills/`; this source filing does not constitute
-a registered governed release or verified adapter deployment.
+Governed branding instructions are maintained in the dedicated
+`mwg-ai-skills` repository at
+`/home/jesse/Downloads/Documents/Projects/mwg-ai-skills/skills/`.
+Use `midwest24-midwestguard-branding/SKILL.md` for shared branding and
+`midwest24-core-icon-design/SKILL.md` for Core launcher work. Both skills point
+back to this repository's single `assets/branding/logos/` folder. Copies under
+this website repository or `/home/jesse/.codex/skills/` are deployment copies,
+not the maintained skill source.
 
 ---
 
@@ -480,7 +490,7 @@ generation and review record is
 
 The approved asset must be published to the existing static asset location
 before its Authentik mapping is changed. The canonical application icon is
-`icons/midwest24-core-records-icon.png`; it is copied from the dated release
+`logos/midwest24-core-records-icon.png`; it is copied from the dated release
 asset and is the source for both Authentik and the Records application logo.
 The application route and access controls remain separate deployment steps.
 
@@ -494,7 +504,7 @@ retaining the approved dimensional Core shield.
 
 The editable source is
 `source/midwest24-core-curriculum-icon.svg`; the canonical 1024 × 1024 PNG is
-`icons/midwest24-core-curriculum-icon.png`; and the complete nineteen-icon
+`logos/midwest24-core-curriculum-icon.png`; and the complete nineteen-icon
 visual review is
 `reference/midwest24-core-launcher-family-curriculum-review-20261120.png`.
 Rebuild and publication details are recorded in

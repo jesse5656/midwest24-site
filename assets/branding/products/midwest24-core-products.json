@@ -9,7 +9,7 @@
       "hostname": "drive.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-drive-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-drive-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-drive-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/drive"
     },
@@ -19,7 +19,7 @@
       "hostname": "board.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-board-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-board-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-board-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/board"
     },
@@ -29,7 +29,7 @@
       "hostname": "auth.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-identity-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-identity-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-identity-icon.svg",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/identity"
     },
@@ -39,7 +39,7 @@
       "hostname": "office.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-documents-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-documents-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-documents-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/documents"
     },
@@ -49,7 +49,7 @@
       "hostname": "vault.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-vault-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-vault-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-vault-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/vault"
     },
@@ -59,7 +59,7 @@
       "hostname": "institute.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-institute-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-institute-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-institute-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/institute"
     },
@@ -69,7 +69,7 @@
       "hostname": "command.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-command-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-command-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-command-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/command"
     },
@@ -79,7 +79,7 @@
       "hostname": "convert.midwest24.com",
       "logo": "assets/branding/products/midwest24-core-convert-logo-light.png",
       "logo_scope": "product-specific",
-      "icon": "assets/branding/icons/midwest24-core-convert-icon.png",
+      "icon": "assets/branding/logos/midwest24-core-convert-icon.png",
       "icon_scope": "product-specific",
       "favicon_dir": "assets/branding/favicons/convert"
     }

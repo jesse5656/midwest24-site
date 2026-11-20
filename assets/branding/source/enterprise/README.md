@@ -13,7 +13,7 @@ checkerboard background and produce exact-size transparent exports.
 
 Production-format assets:
 - ../../products/midwest24-core-enterprise-logo-light.png: 1600 x 500 RGBA.
-- ../../icons/midwest24-core-enterprise-icon.png: 1024 x 1024 RGBA.
+- ../../logos/midwest24-core-enterprise-icon.png: 1024 x 1024 RGBA.
 - ../../favicons/enterprise/: seven-file favicon package.
 
 The public registry remains unchanged. The existing favicon builder was imported
