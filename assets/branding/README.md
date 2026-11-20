@@ -34,11 +34,13 @@ assets/branding/
 │   ├── midwest24/
 │   └── <application>/
 ├── logos/
+├── backgrounds/
 ├── products/
 ├── reference/
 ├── source/
 │   ├── midwest24-logo-master.svg
 │   └── editable XCF source files
+├── website/
 ├── authentik-custom.css
 └── README.md
 ```
@@ -90,7 +92,7 @@ The `exports/current/` directory must contain only the presently approved export
 The current production logo used by the Midwest24 website is:
 
 ```text
-assets/branding/products/midwest24-logo-light.png
+assets/branding/website/midwest24-logo-light.png
 ```
 
 This production asset is a deployed copy of an approved export. It is not the canonical editable source.
@@ -101,7 +103,7 @@ The approved export must be copied deliberately into the production path and the
 
 ---
 
-## Product Assets
+## Product wordmarks
 
 Actively used product assets are stored in:
 
@@ -109,11 +111,38 @@ Actively used product assets are stored in:
 assets/branding/products/
 ```
 
-This directory contains horizontal product wordmarks, website lockups, and the
-public product registry. It must not contain standalone launcher icons,
-favicons, editable source files, approval sheets, or dated release copies.
+This directory contains horizontal product-specific wordmarks and the public
+product registry. It must not contain general website artwork, backgrounds,
+standalone launcher icons, favicons, editable source files, approval sheets,
+or dated release copies.
 The word `logo` in these filenames means a full wordmark or lockup; the
 standalone application marks belong in `logos/`.
+
+## Backgrounds
+
+Approved application backgrounds are stored in:
+
+```text
+assets/branding/backgrounds/
+```
+
+`backgrounds/midwest24-core-identity-background.png` is the canonical Identity
+background supplied on November 20, 2026. It is a 1672 × 941 RGB PNG with
+SHA-256
+`40ff2c007e7dc948d2c538c58544c73d8873c1d34760d0294dde19b69afd4b93`.
+Filing this asset does not mean it has been deployed to Authentik.
+
+## Website artwork
+
+General Midwest24 website graphics are stored in:
+
+```text
+assets/branding/website/
+```
+
+This folder contains the header, hero, social-preview, and footer graphics used
+by `index.html`. These are active website assets, not product wordmarks or
+editable masters.
 
 ### Midwest24 Core Coaching
 

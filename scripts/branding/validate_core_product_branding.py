@@ -79,6 +79,14 @@ PRODUCT_HASHES = {
     "assets/branding/products/midwest24-core-convert-logo-light.png": "b470f690f7c6db06b1a0014559c90c5f6a72586a9b66a080f04d72e53400a261"
 }
 
+SURFACE_HASHES = {
+    "assets/branding/backgrounds/midwest24-core-identity-background.png": "40ff2c007e7dc948d2c538c58544c73d8873c1d34760d0294dde19b69afd4b93",
+    "assets/branding/website/midwest24-core-logo-light-glow-footer.png": "bec4c3e4920a4ed4f4a3e8c165dc10c35d246a9c547b2b98711c9b085a19d971",
+    "assets/branding/website/midwest24-core-logo-light-glow.png": "3b6975e0c3fe597d4f39365f1009c14df74fab45ba12b297e2badfc24c9a358a",
+    "assets/branding/website/midwest24-core-logo-light.png": "f9a8d0579947a2a6d3073b08c7b10e09755701fe77317821b2132540c2913709",
+    "assets/branding/website/midwest24-logo-light.png": "c28414714c2b4cb539e755e6a169efd8fcdb46fa56fd09a7edffd6e2dd0eecb1",
+}
+
 
 def digest(path: Path) -> str:
     h = hashlib.sha256()
@@ -194,9 +202,32 @@ def main() -> None:
             )
         )
 
-    for relative, expected_hash in (
-        PRODUCT_HASHES.items()
-    ):
+    expected_product_files = {
+        Path(product["logo"]).name
+        for product in products
+    } | {
+        "midwest24-core-coaching-logo-light.png",
+        "midwest24-core-coaching-logo.png",
+        "midwest24-core-enterprise-logo-light.png",
+        "midwest24-core-products.json",
+    }
+    actual_product_files = {
+        path.name
+        for path in (branding / "products").iterdir()
+        if path.is_file()
+    }
+    if actual_product_files != expected_product_files:
+        fail(
+            "products must contain only governed product wordmarks and the "
+            "registry\n"
+            f"Expected: {sorted(expected_product_files)}\n"
+            f"Actual: {sorted(actual_product_files)}"
+        )
+
+    for relative, expected_hash in {
+        **PRODUCT_HASHES,
+        **SURFACE_HASHES,
+    }.items():
         path = ROOT / relative
 
         if not path.is_file():
@@ -209,6 +240,18 @@ def main() -> None:
             fail(
                 "approved product asset "
                 f"hash changed: {relative}"
+            )
+
+    identity_background = (
+        branding
+        / "backgrounds"
+        / "midwest24-core-identity-background.png"
+    )
+    with Image.open(identity_background) as image:
+        if image.size != (1672, 941) or image.mode != "RGB":
+            fail(
+                "Identity background must be a 1672 x 941 RGB PNG; "
+                f"found {image.size} {image.mode}"
             )
 
     catalog = (
