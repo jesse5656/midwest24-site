@@ -38,6 +38,7 @@
     ],
     "authentik_family_denied": [
       "Cameras",
+      "Files",
       "Workspace"
     ],
     "hidden_authentication_infrastructure": [

@@ -29,12 +29,12 @@ Neither script grants an administrator role, changes application content
 permissions, or sends credentials.
 
 `repair_authentik_family_scope.py` enforces the excluded scope. It removes the
-Family binding from Cameras, denies the four Family identities access to
-Workspace, and hides the Edge and Coaching Access OAuth support applications
+Family binding from Cameras, denies the four Family identities access to Files
+and Workspace, and hides the Edge and Coaching Access OAuth support applications
 from the user library. Edge remains authentication infrastructure for approved
 Board and Photos access; it is not a user application. The script preserves
-the existing Cameras and Workspace owner access. Do not create Frigate local
-Family accounts.
+the existing Cameras, Files, and Workspace owner access. Do not create Frigate
+local Family accounts.
 
 The public Cloudflare Access policies for Board and Photos are
 recorded in `cloudflare-family-access.json`. Each application preserves its
