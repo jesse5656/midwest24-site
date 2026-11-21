@@ -8,10 +8,12 @@ drifted and retain a dated rollback record before changing live state.
 
 `apply_authentik_family_access.py` creates the non-administrator Authentik
 group `Midwest24 Core Family`, assigns Sheila, Wyatt, Raymond, and Franky, and
-adds that group to Coaching, Curriculum, Drive, Cameras, Board, and Photos. It
+adds that group to Coaching, Curriculum, Drive, Board, and Photos. It
 also adds the group to the hidden Coaching Access application used by
 Cloudflare for Coaching and Curriculum. Existing authorized users remain
-authorized.
+authorized. The support application uses Authentik's `blank://blank` launch
+URL so it participates in OAuth authorization without appearing as a user
+launcher tile.
 
 Run it through `ak shell` in the Authentik server container. The script writes
 its rollback JSON under the mounted `/templates` directory and verifies the
@@ -24,17 +26,24 @@ Generated local passwords are neither printed nor stored; Authentik is the
 normal sign-in route.
 
 Neither script grants an administrator role, changes application content
-permissions, or sends credentials. Cameras uses Cloudflare Access as its
-authorization boundary because Frigate local authentication is disabled. Do
-not create Frigate local Family accounts.
+permissions, or sends credentials.
 
-The public Cloudflare Access policies for Board, Cameras, and Photos are
+`repair_authentik_family_scope.py` enforces the excluded scope. It removes the
+Family binding from Cameras, denies the four Family identities access to
+Workspace, and hides the Edge and Coaching Access OAuth support applications
+from the user library. Edge remains authentication infrastructure for approved
+Board and Photos access; it is not a user application. The script preserves
+the existing Cameras and Workspace owner access. Do not create Frigate local
+Family accounts.
+
+The public Cloudflare Access policies for Board and Photos are
 recorded in `cloudflare-family-access.json`. Each application preserves its
 existing owner access and has one separate `Midwest24 Core Family` allow
 policy. The policy matches the four exact approved emails and requires the
 existing `Midwest24 Core Identity` Cloudflare provider. Cloudflare does not
 consume the Authentik application binding as an authorization group, so both
-controls are required.
+controls are required. Cameras is explicitly excluded and has no Family
+Cloudflare policy.
 
 Use the connected Cloudflare plugin to read the live applications and policies
 before any repair. Refuse unexpected application IDs, domains, duplicate

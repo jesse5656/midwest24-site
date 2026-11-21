@@ -40,7 +40,6 @@ VISIBLE_APPLICATIONS = {
     "midwest24-coaching": "Coaching",
     "midwest24-curriculum": "Curriculum",
     "m24-core-drive": "Drive",
-    "mwg-office-cameras": "Cameras",
     "mwg-staff-board": "Board",
     "m24-core-photos": "Photos",
 }
@@ -48,6 +47,9 @@ VISIBLE_APPLICATIONS = {
 # Cloudflare Access for both Coaching and Curriculum.
 SUPPORT_APPLICATIONS = {
     "coaching-edge-access": "Midwest24 Core Coaching Access",
+}
+SUPPORT_HIDDEN_LAUNCH_URLS = {
+    "coaching-edge-access": "blank://blank",
 }
 APPLICATIONS = VISIBLE_APPLICATIONS | SUPPORT_APPLICATIONS
 BACKUP_DIR = Path("/templates")
@@ -115,6 +117,7 @@ backup = {
 for slug, app in applications.items():
     backup["applications"][slug] = {
         "policy_engine_mode": app.policy_engine_mode,
+        "meta_launch_url": app.meta_launch_url,
         "bindings": [
             {
                 "pk": str(binding.pk),
@@ -140,6 +143,7 @@ backup_path.write_text(json.dumps(backup, indent=2, sort_keys=True) + "\n")
 created_group = False
 created_bindings = []
 changed_modes = []
+hidden_support_applications = []
 with transaction.atomic():
     group, created_group = Group.objects.get_or_create(
         name=GROUP,
@@ -156,6 +160,11 @@ with transaction.atomic():
         user.save(update_fields=["attributes"])
 
     for slug, app in applications.items():
+        hidden_launch_url = SUPPORT_HIDDEN_LAUNCH_URLS.get(slug)
+        if hidden_launch_url and app.meta_launch_url != hidden_launch_url:
+            app.meta_launch_url = hidden_launch_url
+            app.save(update_fields=["meta_launch_url"])
+            hidden_support_applications.append(slug)
         if app.policy_engine_mode != "any":
             app.policy_engine_mode = "any"
             app.save(update_fields=["policy_engine_mode"])
@@ -182,6 +191,9 @@ with transaction.atomic():
 
     for slug, app in applications.items():
         app.refresh_from_db()
+        hidden_launch_url = SUPPORT_HIDDEN_LAUNCH_URLS.get(slug)
+        if hidden_launch_url and app.meta_launch_url != hidden_launch_url:
+            raise RuntimeError(f"{slug} is not hidden from the application library.")
         if app.policy_engine_mode != "any":
             raise RuntimeError(f"{slug} did not retain any-binding evaluation.")
         family_bindings = PolicyBinding.objects.filter(
@@ -215,5 +227,6 @@ print(json.dumps({
     "support_applications": sorted(SUPPORT_APPLICATIONS),
     "created_bindings": sorted(created_bindings),
     "changed_policy_engine_modes": sorted(changed_modes),
+    "hidden_support_applications": sorted(hidden_support_applications),
     "verification": "existing passers preserved; only Family members added",
 }, indent=2, sort_keys=True))

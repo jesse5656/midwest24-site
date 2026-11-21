@@ -19,13 +19,6 @@
       "preserve_existing_policies": true
     },
     {
-      "app_id": "c50cbe4f-78ba-4231-ad5c-408b457a1b60",
-      "domain": "cam.midwestguard.net",
-      "family_policy_id": "2b6b167b-d839-45e9-8cb9-62282e583928",
-      "family_policy_precedence": 3,
-      "preserve_existing_policies": true
-    },
-    {
       "app_id": "7c464608-cdd5-40b9-b706-44a3c8a729f4",
       "domain": "board.midwest24.com",
       "family_policy_id": "8cdb325a-766b-400c-8228-b3d6e90a017d",
@@ -39,5 +32,18 @@
     "name": "Midwest24 Core Family",
     "require_identity_provider": true
   },
-  "verified_utc": "2026-11-21T00:03:36Z"
+  "excluded_scope": {
+    "cloudflare_family_policy_absent": [
+      "cam.midwestguard.net"
+    ],
+    "authentik_family_denied": [
+      "Cameras",
+      "Workspace"
+    ],
+    "hidden_authentication_infrastructure": [
+      "edge-access",
+      "coaching-edge-access"
+    ]
+  },
+  "verified_utc": "2026-11-21T00:16:22Z"
 }
