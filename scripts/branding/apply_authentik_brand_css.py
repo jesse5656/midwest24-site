@@ -9,6 +9,7 @@ prints hashes rather than CSS content.
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime, timezone
 from pathlib import Path
 
 from authentik.brands.models import Brand
@@ -26,6 +27,9 @@ if len(brands) != 1:
 
 brand = brands[0]
 previous = brand.branding_custom_css or ""
+stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+backup_path = Path("/templates") / f"authentik-brand-css.before-{stamp}.css"
+backup_path.write_text(previous, encoding="utf-8")
 brand.branding_custom_css = reviewed_css
 brand.save(update_fields=["branding_custom_css"])
 brand.refresh_from_db(fields=["branding_custom_css"])
@@ -36,6 +40,7 @@ if brand.branding_custom_css != reviewed_css:
 print(
     {
         "brand": brand.domain,
+        "backup": str(backup_path),
         "previous_sha256": hashlib.sha256(previous.encode()).hexdigest(),
         "current_sha256": hashlib.sha256(reviewed_css.encode()).hexdigest(),
         "main_header_logo_height": "4.5rem",

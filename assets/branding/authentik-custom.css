@@ -127,6 +127,17 @@ a:hover {
   color: var(--m24-navy);
 }
 
+/* Authentik marks the active dark theme on the root HTML element. The
+ * light-theme brand link color is too dark against its near-black surfaces. */
+html[data-theme="dark"] a {
+  color: #7dd3fc;
+}
+
+html[data-theme="dark"] a:hover,
+html[data-theme="dark"] a:focus-visible {
+  color: #bae6fd;
+}
+
 .pf-c-alert {
   border-radius: 10px;
 }
