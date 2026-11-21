@@ -28,6 +28,15 @@ permissions, or sends credentials. Cameras uses Cloudflare Access as its
 authorization boundary because Frigate local authentication is disabled. Do
 not create Frigate local Family accounts.
 
-The public Cloudflare Access policies for Board, Cameras, and Photos must be
-read back and updated with an Access Apps and Policies API token. Do not infer
-or replace those policies from their names.
+The public Cloudflare Access policies for Board, Cameras, and Photos are
+recorded in `cloudflare-family-access.json`. Each application preserves its
+existing owner access and has one separate `Midwest24 Core Family` allow
+policy. The policy matches the four exact approved emails and requires the
+existing `Midwest24 Core Identity` Cloudflare provider. Cloudflare does not
+consume the Authentik application binding as an authorization group, so both
+controls are required.
+
+Use the connected Cloudflare plugin to read the live applications and policies
+before any repair. Refuse unexpected application IDs, domains, duplicate
+Family policies, identity-provider IDs, or policy bodies. Never infer or
+replace a policy from its display name alone.

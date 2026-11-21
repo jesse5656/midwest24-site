@@ -1,0 +1,43 @@
+{
+  "account_id": "7b1608245aa5b61408b252c29b62a9e7",
+  "identity_provider": {
+    "id": "cb7848e5-636c-4465-9815-72a89e646594",
+    "name": "Midwest24 Core Identity"
+  },
+  "family_emails": [
+    "sheilasb15@gmail.com",
+    "arceusthegod27@gmail.com",
+    "rayraptor27@gmail.com",
+    "lucariothegod100@gmail.com"
+  ],
+  "applications": [
+    {
+      "app_id": "b364018c-6f1a-47ac-a32d-4ea9856e027d",
+      "domain": "photos.midwest24.com",
+      "family_policy_id": "4c3a156c-0e46-4afa-9964-49630c396675",
+      "family_policy_precedence": 2,
+      "preserve_existing_policies": true
+    },
+    {
+      "app_id": "c50cbe4f-78ba-4231-ad5c-408b457a1b60",
+      "domain": "cam.midwestguard.net",
+      "family_policy_id": "2b6b167b-d839-45e9-8cb9-62282e583928",
+      "family_policy_precedence": 3,
+      "preserve_existing_policies": true
+    },
+    {
+      "app_id": "7c464608-cdd5-40b9-b706-44a3c8a729f4",
+      "domain": "board.midwest24.com",
+      "family_policy_id": "8cdb325a-766b-400c-8228-b3d6e90a017d",
+      "family_policy_precedence": 1,
+      "preserve_existing_owner": "jesse@midwest24.com"
+    }
+  ],
+  "policy": {
+    "decision": "allow",
+    "exclude": [],
+    "name": "Midwest24 Core Family",
+    "require_identity_provider": true
+  },
+  "verified_utc": "2026-11-21T00:03:36Z"
+}
