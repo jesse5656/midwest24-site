@@ -52,12 +52,25 @@ replace a policy from its display name alone.
 
 ## Notes access
 
-`configure_authentik_notes_access.py` creates the **Notes** launcher for Jesse
-and the existing `Midwest24 Core Family` group. It creates no provider, no
-administrator group, and no Joplin account. Run it through `ak shell` in the
-Authentik server container. It writes a dated rollback record under the
-mounted `/templates` directory and verifies that exactly Jesse, Sheila, Wyatt,
-Raymond, and Franklin pass launcher authorization.
+`configure_authentik_notes_access.py` creates the initial **Notes** launcher
+for Jesse and the existing `Midwest24 Core Family` group.
+
+`configure_authentik_notes_saml.py` upgrades that governed launcher to Joplin
+Server's supported SAML sign-in. It creates the two literal attributes Joplin
+requires (`email` and `displayName`), attaches the reviewed SAML provider, and
+sets the launcher URL to Joplin's service-provider initiated SAML route. Run it
+through `ak shell` in the Authentik server container. It writes a dated rollback
+record under the mounted `/templates` directory and verifies that exactly
+Jesse, Sheila, Wyatt, Raymond, and Franklin pass launcher authorization.
+
+`configure_joplin_saml.py` runs as root on TrueNAS after Authentik metadata has
+been downloaded. It verifies the running Joplin application, creates a ZFS
+snapshot and a root-only configuration backup, writes the IdP and service
+provider metadata under `/mnt/FastPool/AppData/joplin-saml`, mounts that
+directory read-only at `/saml`, and enables Joplin SAML. Local authentication
+remains enabled for administrator recovery until interactive acceptance is
+complete. Do not put IdP metadata, application configuration backups, or
+credentials in Git.
 
 `run_cloudflare_notes_access.py` reads the approved Access-scoped Cloudflare
 credential from the mwg-pc OS credential store and passes it in memory to
@@ -68,10 +81,11 @@ preserves the wildcard application and all unrelated policies. The Cloudflare
 application stays hidden from the Cloudflare launcher because Authentik owns
 the user-facing Notes tile.
 
-Cloudflare and Authentik admission do not create local Joplin users. Native
-Joplin desktop or mobile synchronization also cannot be declared operational
-from a successful browser redirect; test the installed client path separately
-before documenting it as supported.
+Joplin creates an external application account on the first successful SAML
+sign-in. The browser flow and each person's first account creation must still
+be tested. Native desktop or mobile clients must use the **Joplin Server
+(SAML)** synchronization target and require a separate acceptance test before
+being described as operational.
 
 ## Manual access
 

@@ -629,6 +629,11 @@
         "application_name": "Midwest24 Core Notes",
         "mode": "exact"
       },
+      "application_authentication": {
+        "mode": "SAML",
+        "provider": "Midwest24 Core Identity",
+        "service_provider_route": "https://notes.midwest24.com/login/sso-saml"
+      },
       "dns": {
         "proxied": true,
         "state": "present",

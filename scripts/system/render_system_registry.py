@@ -88,6 +88,12 @@ def render(data: dict, entries: list[dict]) -> str:
         access_text = access["mode"]
         if access.get("application_name"):
             access_text += f": {access['application_name']}"
+        application_authentication = item.get("application_authentication")
+        if application_authentication:
+            access_text += (
+                f"; app: {application_authentication['mode']} via "
+                f"{application_authentication['provider']}"
+            )
         repo = item["repository"].get("name", "unassigned")
         if item["repository"].get("path"):
             repo += f" / `{item['repository']['path']}`"

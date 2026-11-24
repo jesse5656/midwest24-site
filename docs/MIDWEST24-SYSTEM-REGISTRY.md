@@ -31,7 +31,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 | `manual.midwest24.com` | Midwest24 Core Manual | staff documentation | active | cloudflare_worker | midwest24-staff-manual (active) | exact: Midwest24 Core Manual | mwg-ops-manual | `README.md` |
 | `midwest24.com` | Midwest24 public site | public website | active | cloudflare_worker | midwest24-site-worker (active) | public | midwest24-site | unassigned |
 | `nexus.midwest24.com` | Midwest24 Core Nexus | reserved product identity | reserved | none | none (reserved) | none | mwg-platform | unassigned |
-| `notes.midwest24.com` | Midwest24 Core Notes | notes server | active | cloudflare_tunnel → `http://192.168.86.150:30106` | joplin (RUNNING) | exact: Midwest24 Core Notes | midwest24-site / `scripts/identity` | `05-Applications/joplin.md` |
+| `notes.midwest24.com` | Midwest24 Core Notes | notes server | active | cloudflare_tunnel → `http://192.168.86.150:30106` | joplin (RUNNING) | exact: Midwest24 Core Notes; app: SAML via Midwest24 Core Identity | midwest24-site / `scripts/identity` | `05-Applications/joplin.md` |
 | `office.midwest24.com` | Midwest24 Core Office editor | document editing backend | active | cloudflare_tunnel → `http://192.168.86.150:30134` | onlyoffice-document-server (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site | `05-Applications/onlyoffice.md` |
 | `operations.midwest24.com` | Midwest24 Operations | reserved product identity | reserved | none | none (reserved) | none | mwg-ops-manual | unassigned |
 | `photos.midwest24.com` | Midwest24 Core Photos | photo library | active | cloudflare_tunnel → `http://192.168.86.150:30041` | immich (RUNNING) | exact: Midwest24 Core Photos | midwest24-site / `mwg-immich` | `05-Applications/immich.md` |
