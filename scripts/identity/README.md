@@ -49,3 +49,26 @@ Use the connected Cloudflare plugin to read the live applications and policies
 before any repair. Refuse unexpected application IDs, domains, duplicate
 Family policies, identity-provider IDs, or policy bodies. Never infer or
 replace a policy from its display name alone.
+
+## Notes access
+
+`configure_authentik_notes_access.py` creates the **Notes** launcher for Jesse
+and the existing `Midwest24 Core Family` group. It creates no provider, no
+administrator group, and no Joplin account. Run it through `ak shell` in the
+Authentik server container. It writes a dated rollback record under the
+mounted `/templates` directory and verifies that exactly Jesse, Sheila, Wyatt,
+Raymond, and Franklin pass launcher authorization.
+
+`run_cloudflare_notes_access.py` reads the approved Access-scoped Cloudflare
+credential from the mwg-pc OS credential store and passes it in memory to
+`configure_cloudflare_notes_access.py`. The guarded configuration creates one
+exact-host application for `notes.midwest24.com`, permits the same five exact
+identity emails, requires the existing `Midwest24 Core Identity` provider, and
+preserves the wildcard application and all unrelated policies. The Cloudflare
+application stays hidden from the Cloudflare launcher because Authentik owns
+the user-facing Notes tile.
+
+Cloudflare and Authentik admission do not create local Joplin users. Native
+Joplin desktop or mobile synchronization also cannot be declared operational
+from a successful browser redirect; test the installed client path separately
+before documenting it as supported.

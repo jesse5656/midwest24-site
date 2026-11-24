@@ -1,0 +1,31 @@
+{
+  "account_id": "7b1608245aa5b61408b252c29b62a9e7",
+  "application": {
+    "app_id": "3f34a2ab-90d9-42a9-bb9f-9478ddefd14b",
+    "aud": "37eda277ef781832b2892880fe8e84a7cc493e63ebfe2453e077ce176971139c",
+    "domain": "notes.midwest24.com",
+    "name": "Midwest24 Core Notes",
+    "policy_id": "d7b6e3d8-bf73-424c-bb2c-477c06f572cb"
+  },
+  "authentik": {
+    "application_id": "73f95967-e7ec-4d89-976d-c617f0417b1d",
+    "application_slug": "m24-core-notes",
+    "family_group": "Midwest24 Core Family",
+    "owner_username": "jesse@midwest24.com"
+  },
+  "authorized_emails": [
+    "jesse@midwest24.com",
+    "sheilasb15@gmail.com",
+    "arceusthegod27@gmail.com",
+    "rayraptor27@gmail.com",
+    "lucariothegod100@gmail.com"
+  ],
+  "identity_provider": {
+    "id": "cb7848e5-636c-4465-9815-72a89e646594",
+    "name": "Midwest24 Core Identity",
+    "type": "oidc"
+  },
+  "preserved_wildcard_application": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+  "session_duration": "24h",
+  "verified_utc": "2026-11-24T16:48:17Z"
+}
