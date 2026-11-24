@@ -1,0 +1,1109 @@
+{
+  "authority": "Canonical Midwest24 hostname, publication, runtime, access, repository, and documentation registry",
+  "domain_services": [
+    {
+      "dns": "MX records at the zone apex; SPF, DKIM, and provider verification records are present",
+      "provider": "Zoho Mail",
+      "service": "email",
+      "verification": "live DNS readback"
+    }
+  ],
+  "evidence_sources": [
+    "Cloudflare zone DNS API readback for midwest24.com",
+    "Cloudflare remotely managed tunnel 04104db5-d375-4fc3-8ac6-7d57e63e46a9 ingress configuration",
+    "Cloudflare Access application API inventory",
+    "TrueNAS SCALE application inventory from middleware",
+    "Canonical repository and operating-manual files; unverified mappings are called out explicitly"
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "text": "sign.midwest24.com is still published, but TrueNAS reports midwest24-document-services CRASHED. Test and repair the origin before describing Documents as operational."
+    },
+    {
+      "severity": "medium",
+      "text": "command.midwest24.com has no DNS or tunnel route, but stale Cloudflare Access applications remain."
+    },
+    {
+      "severity": "medium",
+      "text": "The old branding registry covers eight products and is not a system topology authority. It remains the artwork authority and now points to this registry for deployment state."
+    },
+    {
+      "severity": "low",
+      "text": "api.coaching.midwest24.com duplicates api-coaching.midwest24.com and relies only on wildcard Access; decide whether to retire the compatibility alias."
+    },
+    {
+      "severity": "low",
+      "text": "Several active services have no dedicated implementation repository; their current governance home is midwest24-site and the operating manual."
+    }
+  ],
+  "hostnames": [
+    {
+      "access": {
+        "mode": "public"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "100::",
+        "type": "AAAA"
+      },
+      "hostname": "midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 public site",
+      "publication": {
+        "kind": "cloudflare_worker"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "public website",
+      "runtime": {
+        "application": "midwest24-site-worker",
+        "platform": "Cloudflare Workers",
+        "state": "active"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "mode": "public"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "100::",
+        "type": "AAAA"
+      },
+      "hostname": "www.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 public site alias",
+      "publication": {
+        "kind": "cloudflare_worker"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "public website alias",
+      "runtime": {
+        "application": "midwest24-site-worker",
+        "platform": "Cloudflare Workers",
+        "state": "active"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "12b4d5db-9161-404e-8367-8683c50a03c5",
+        "application_name": "Midwest24 Staff Manual",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "100::",
+        "type": "AAAA"
+      },
+      "hostname": "manual.midwest24.com",
+      "lifecycle": "configured",
+      "manual": {
+        "path": "00-Overview/introduction.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "DNS and Access were live-read; hosted content publication was not verified in this reconciliation."
+      ],
+      "product": "Midwest24 Staff Manual",
+      "publication": {
+        "kind": "cloudflare_worker"
+      },
+      "repository": {
+        "name": "mwg-ops-manual"
+      },
+      "role": "staff documentation",
+      "runtime": {
+        "platform": "Cloudflare",
+        "state": "configured"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "0bf81c70-1189-4178-82d4-65ac76643a61",
+        "application_name": "Midwest24 Coaching Companion Mobile API",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "api-coaching.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-coaching.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Coaching API",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30280",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "midwest24-coaching"
+      },
+      "role": "mobile API",
+      "runtime": {
+        "application": "midwest24-coaching-api",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "api.coaching.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-coaching.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Compatibility alias; canonical API hostname is api-coaching.midwest24.com."
+      ],
+      "product": "Midwest24 Core Coaching API compatibility alias",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30280",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "midwest24-coaching"
+      },
+      "role": "API alias",
+      "runtime": {
+        "application": "midwest24-coaching-api",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "98c9dc61-3347-4262-a04f-7456d6dec938",
+        "application_name": "MIDWESTGuard Internal PWA",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "app.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwestguard-pwa-workspace.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Workspace",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://midwest24-pwa-origin:8080",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "mwg-ofbiz"
+      },
+      "role": "internal application",
+      "runtime": {
+        "application": "midwest24-pwa",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "5f1f0533-2f36-4151-bed6-eb3375985205",
+        "application_name": "Authentik Bypass",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "auth.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "04-Identity/authentik.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Tunnel enters through Nginx Proxy Manager before Authentik."
+      ],
+      "product": "Midwest24 Core Identity",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30140",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "scripts/identity"
+      },
+      "role": "identity provider",
+      "runtime": {
+        "application": "authentik",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "7c464608-cdd5-40b9-b706-44a3c8a729f4",
+        "application_name": "Midwest24 Core Board",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "board.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "04-Identity/sso.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Tunnel enters through Nginx Proxy Manager."
+      ],
+      "product": "Midwest24 Core Board",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30140",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "collaborative whiteboard",
+      "runtime": {
+        "application": "excalidraw",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "0a8b17c2-ae02-49ed-b3a4-747ef11ca440",
+        "application_name": "Midwest24 Core Coaching",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "coaching.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-coaching.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Coaching",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://midwest24-moodle-origin:8080",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "midwest24-coaching"
+      },
+      "role": "learning application",
+      "runtime": {
+        "application": "midwest24-moodle",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "convert.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Tunnel enters through Nginx Proxy Manager."
+      ],
+      "product": "Midwest24 Core Convert",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30140",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "midwest24-core-convert"
+      },
+      "role": "file conversion",
+      "runtime": {
+        "application": "convertx",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "ee2fbf40-1f8d-4b70-a8aa-a021c6c2f3b9",
+        "application_name": "Midwest24 Curriculum Share",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "curriculum.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-coaching.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Curriculum",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://midwest24-coaching-origin:8080",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "midwest24-coaching"
+      },
+      "role": "published curriculum",
+      "runtime": {
+        "application": "midwest24-coaching",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "33cae593-40cc-49f0-8db5-8a31d03e1a85",
+        "application_name": "Midwest24 Core Drive Bypass",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "drive.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/nextcloud.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Drive",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30027",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "scripts/identity"
+      },
+      "role": "file collaboration",
+      "runtime": {
+        "application": "nextcloud",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "f5b64f39-20a8-4042-b2c6-336abf13011f",
+        "application_name": "Midwest24 Core Enterprise",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "enterprise.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "10-Business/enterprise-user-manual/README.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Tunnel enters through Nginx Proxy Manager."
+      ],
+      "product": "Midwest24 Core Enterprise",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30140",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "mwg-ofbiz"
+      },
+      "role": "ERP",
+      "runtime": {
+        "application": "mwg-ofbiz-poc",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "files.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "04-Identity/sso.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Cloudflare also contains an exact application for files.midwestguard.net; it does not govern this hostname."
+      ],
+      "product": "Midwest24 Core Files",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30334",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "file browser",
+      "runtime": {
+        "application": "filebrowser-quantum",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "git.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Code",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30142",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "source control",
+      "runtime": {
+        "application": "forgejo",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "31a5c3f6-7c40-4603-9afa-46bbbde55ccb",
+        "application_name": "Russow Institute \u2014 Internal",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "institute.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Institute",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30380",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "knowledge base",
+      "runtime": {
+        "application": "russow-institute-wiki",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "3f34a2ab-90d9-42a9-bb9f-9478ddefd14b",
+        "application_name": "Midwest24 Core Notes",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "notes.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/joplin.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Notes",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30106",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "scripts/identity"
+      },
+      "role": "notes server",
+      "runtime": {
+        "application": "joplin",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "office.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/onlyoffice.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Office editor",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30134",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "document editing backend",
+      "runtime": {
+        "application": "onlyoffice-document-server",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "b364018c-6f1a-47ac-a32d-4ea9856e027d",
+        "application_name": "Midwest24 Core Photos",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "photos.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/immich.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Photos",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30041",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "mwg-immich"
+      },
+      "role": "photo library",
+      "runtime": {
+        "application": "immich",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "records.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-records.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Records",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30070",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "financial-records"
+      },
+      "role": "records management",
+      "runtime": {
+        "application": "paperless-ngx",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "restic.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "12-Disaster-Recovery/truenas-recovery.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Restic backup endpoint",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "https://192.168.86.150:30248",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "mwg-ops-manual"
+      },
+      "role": "backup API",
+      "runtime": {
+        "application": "restic-rest-server",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "sign.midwest24.com",
+      "lifecycle": "degraded",
+      "manual": {
+        "path": "05-Applications/documenso.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "TrueNAS reports the parent application CRASHED; edge and tunnel configuration alone do not prove the origin is usable."
+      ],
+      "product": "Midwest24 Core Documents",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://documenso:3000",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "mwg-ofbiz"
+      },
+      "role": "electronic signature",
+      "runtime": {
+        "application": "midwest24-document-services",
+        "platform": "TrueNAS SCALE",
+        "state": "CRASHED"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "737a11d4-10e5-432e-905f-4af6945684b6",
+        "application_name": "Midwest24 Core Drive Native Sync",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "sync-drive.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/nextcloud.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Drive native sync",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30027",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "scripts/identity"
+      },
+      "role": "client endpoint",
+      "runtime": {
+        "application": "nextcloud",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "00d37885-7fe9-4b57-9de9-191874b0e34b",
+        "application_name": "Midwest24 Core Records Mobile Intake",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "sync-records.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-records.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Records mobile intake",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://m24-paperless-mobile-intake:8080",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "financial-records"
+      },
+      "role": "client endpoint",
+      "runtime": {
+        "application": "paperless-ngx",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+        "application_name": "MIDWEST24 Master Protection",
+        "mode": "wildcard"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "vault.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "04-Identity/vaultwarden.md",
+        "repository": "mwg-ops-manual"
+      },
+      "product": "Midwest24 Core Vault",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30032",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site"
+      },
+      "role": "password manager",
+      "runtime": {
+        "application": "vaultwarden",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
+        "application_id": "c4704287-e4cf-4486-909b-1a54f4ac80d1",
+        "application_name": "Midwest24 Core Command",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": null,
+        "state": "absent",
+        "target": null,
+        "type": null
+      },
+      "hostname": "command.midwest24.com",
+      "lifecycle": "retired",
+      "manual": {
+        "path": "04-Identity/sso.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "DNS and tunnel route are absent, but two stale Cloudflare Access applications remain."
+      ],
+      "product": "Midwest24 Core Command",
+      "publication": {
+        "kind": "none"
+      },
+      "repository": {
+        "name": "mwg-espocrm-customizations"
+      },
+      "role": "retired CRM",
+      "runtime": {
+        "application": "espocrm",
+        "platform": "TrueNAS SCALE",
+        "state": "STOPPED"
+      },
+      "verification": "declared"
+    },
+    {
+      "access": {
+        "mode": "none"
+      },
+      "dns": {
+        "proxied": null,
+        "state": "absent",
+        "target": null,
+        "type": null
+      },
+      "hostname": "documents.midwest24.com",
+      "lifecycle": "retired",
+      "manual": {
+        "path": "04-Identity/sso.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Use sign.midwest24.com."
+      ],
+      "product": "Legacy Documents alias",
+      "publication": {
+        "kind": "none"
+      },
+      "repository": {
+        "name": "mwg-ofbiz"
+      },
+      "role": "retired hostname",
+      "runtime": {
+        "platform": "none",
+        "state": "retired"
+      },
+      "verification": "declared"
+    },
+    {
+      "access": {
+        "mode": "none"
+      },
+      "dns": {
+        "proxied": null,
+        "state": "reserved",
+        "target": null,
+        "type": null
+      },
+      "hostname": "nexus.midwest24.com",
+      "lifecycle": "reserved",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Reserved by ACP-011; no deployment is authorized."
+      ],
+      "product": "Midwest24 Core Nexus",
+      "publication": {
+        "kind": "none"
+      },
+      "repository": {
+        "name": "mwg-platform"
+      },
+      "role": "reserved product identity",
+      "runtime": {
+        "platform": "none",
+        "state": "reserved"
+      },
+      "verification": "declared"
+    },
+    {
+      "access": {
+        "mode": "none"
+      },
+      "dns": {
+        "proxied": null,
+        "state": "reserved",
+        "target": null,
+        "type": null
+      },
+      "hostname": "operations.midwest24.com",
+      "lifecycle": "reserved",
+      "manual": {
+        "path": null,
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "Reserved by ACP-011; no deployment is authorized."
+      ],
+      "product": "Midwest24 Operations",
+      "publication": {
+        "kind": "none"
+      },
+      "repository": {
+        "name": "mwg-ops-manual"
+      },
+      "role": "reserved product identity",
+      "runtime": {
+        "platform": "none",
+        "state": "reserved"
+      },
+      "verification": "declared"
+    }
+  ],
+  "last_live_reconciliation_utc": "2026-11-24T17:06:30Z",
+  "path_controls": [
+    {
+      "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
+      "hostname": "command.midwest24.com",
+      "lifecycle": "retired",
+      "name": "Midwest24 Core Command \u2014 Website Lead API",
+      "path": "/api/v1/Lead*"
+    },
+    {
+      "application_id": "fc49c852-8076-4566-b17b-5abf7c41652d",
+      "hostname": "enterprise.midwest24.com",
+      "lifecycle": "active",
+      "name": "Midwest24 Core Enterprise \u2014 Website Intake",
+      "path": "/enterprise-poc/control/website-lead*"
+    },
+    {
+      "application_id": "b9646c96-441e-4383-aef4-c64f35affd77",
+      "hostname": "photos.midwest24.com",
+      "lifecycle": "active",
+      "name": "Immich Mobile API",
+      "path": "/api/*"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "scope": "midwest24.com web and service hostnames, including retired and reserved names",
+  "shared_controls": [
+    {
+      "application_id": "bcbd22e1-df3f-4268-aa7d-6ab063a68e4d",
+      "name": "MIDWEST24 Master Protection",
+      "pattern": "*.midwest24.com",
+      "purpose": "default Cloudflare Access boundary when no more-specific hostname or path application applies"
+    }
+  ]
+}

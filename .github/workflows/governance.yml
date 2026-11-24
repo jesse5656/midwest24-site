@@ -35,6 +35,9 @@ jobs:
           python3 scripts/platform/repository_context.py \
             --format json
 
+      - name: Validate Midwest24 system registry
+        run: python3 scripts/system/render_system_registry.py --check
+
       - name: Determine governance base
         id: governance-base
         shell: bash

@@ -310,6 +310,11 @@ The registry maps each public hostname to its official Midwest24 Core
 product identity, approved logo, approved icon, and generated favicon
 directory.
 
+This is an artwork registry, not the deployment or service-topology authority.
+The complete active, configured, degraded, retired, and reserved hostname map
+is maintained in `automation/midwest24-system-registry.json`; its generated
+human view is `docs/MIDWEST24-SYSTEM-REGISTRY.md`.
+
 Current public product scope:
 
 ```text
