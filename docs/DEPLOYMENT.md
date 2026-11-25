@@ -21,6 +21,24 @@ and published diagram exports.
 Review `.assetsignore` whenever a new top-level directory is added. A successful
 upload does not prove that the public asset boundary is safe.
 
+## Coaching Companion homepage boundary
+
+The root `index.html` is the public Midwest24 Coaching Companion overview. It
+describes the intended athlete-owned practice loop, competition preparation,
+offline-first direction, privacy boundary, and audience roles. It is not a
+sign-in screen, app specification, or enrollment workflow.
+
+The page intentionally does not claim that coach delivery, background-check
+integration, remote video storage, AI analysis, medical guidance, rankings, or
+injury clearance are live. It also has no sign-up or interest form. Verify any
+future product behavior in the Coaching Companion implementation and its
+canonical operations manual before changing this language.
+
+When reviewing a homepage change, check the public page at phone and desktop
+widths, confirm that the availability section still distinguishes planned or
+unverified behavior from live behavior, and confirm that legal links remain
+reachable. A local preview or a saved source file is not a hosted publication.
+
 ## Pre-deployment validation
 
 From the repository root:
