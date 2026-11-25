@@ -82,3 +82,9 @@ creates no provider and changes no Cloudflare policy. It verifies the public
 canonical icon before changing Authentik, writes a dated rollback record under
 the mounted `/templates` directory, and tests the resulting policy engine for
 every active identity.
+
+`configure_cloudflare_manual_access.py` renames the existing exact-host Access
+application to **Midwest24 Core Manual** while requiring its application ID,
+hostname, identity provider, session duration, and Jesse-only policy to match
+the reviewed live state. It writes a permission-restricted rollback file before
+the name-only update and receives the saved scoped token on standard input.
