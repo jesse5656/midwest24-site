@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-24T17:06:30Z**
+Live reconciliation: **2026-11-25T21:37:17Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -28,7 +28,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 | `files.midwest24.com` | Midwest24 Core Files | file browser | active | cloudflare_tunnel → `http://192.168.86.150:30334` | filebrowser-quantum (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site | `04-Identity/sso.md` |
 | `git.midwest24.com` | Midwest24 Core Code | source control | active | cloudflare_tunnel → `http://192.168.86.150:30142` | forgejo (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site | unassigned |
 | `institute.midwest24.com` | Midwest24 Core Institute | knowledge base | active | cloudflare_tunnel → `http://192.168.86.150:30380` | russow-institute-wiki (RUNNING) | exact: Russow Institute — Internal | midwest24-site | unassigned |
-| `manual.midwest24.com` | Midwest24 Staff Manual | staff documentation | configured | cloudflare_worker | Cloudflare (configured) | exact: Midwest24 Staff Manual | mwg-ops-manual | `00-Overview/introduction.md` |
+| `manual.midwest24.com` | Midwest24 Staff Manual | staff documentation | active | cloudflare_worker | midwest24-staff-manual (active) | exact: Midwest24 Staff Manual | mwg-ops-manual | `00-Overview/introduction.md` |
 | `midwest24.com` | Midwest24 public site | public website | active | cloudflare_worker | midwest24-site-worker (active) | public | midwest24-site | unassigned |
 | `nexus.midwest24.com` | Midwest24 Core Nexus | reserved product identity | reserved | none | none (reserved) | none | mwg-platform | unassigned |
 | `notes.midwest24.com` | Midwest24 Core Notes | notes server | active | cloudflare_tunnel → `http://192.168.86.150:30106` | joplin (RUNNING) | exact: Midwest24 Core Notes | midwest24-site / `scripts/identity` | `05-Applications/joplin.md` |
