@@ -64,51 +64,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
 
     <!-- Styles -->
     <link rel="stylesheet" href="/css/styles.css" />
-
-    <!-- ============================================ -->
-    <!-- INLINE CSS OVERRIDE TO FIX BROKEN LOGO -->
-    <!-- ============================================ -->
-    <style>
-      /* Neutralize the broken width/height/overflow/scale from styles.css */
-      .brand {
-        width: auto !important;
-        height: auto !important;
-        max-width: 45vw !important;
-        overflow: visible !important;
-        flex: 0 1 auto !important;
-      }
-      .header-logo,
-      .brand img {
-        width: auto !important;
-        max-width: 100% !important;
-        height: 72px !important; /* Adjust this number to make logo bigger/smaller */
-        transform: none !important;
-        transform-origin: unset !important;
-        object-fit: contain !important;
-      }
-
-      /* Tablet fix */
-      @media (max-width: 940px) {
-        .header-logo,
-        .brand img {
-          height: 60px !important;
-        }
-      }
-
-      /* Mobile fix */
-      @media (max-width: 560px) {
-        .header-logo,
-        .brand img {
-          height: 50px !important;
-        }
-      }
-    </style>
 
     <!-- JSON-LD SCHEMA -->
     <script type="application/ld+json">
@@ -162,14 +123,16 @@
         </a>
 
         <button
+          type="button"
           class="nav-toggle"
-          aria-label="Toggle navigation"
+          aria-label="Open navigation"
+          aria-controls="primary-nav"
           aria-expanded="false"
         >
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="main-nav" aria-label="Primary navigation">
+        <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
           <a href="#problem">Problem</a>
           <a href="#platform">Platform</a>
           <a href="#workforce">Workforce</a>
