@@ -88,6 +88,10 @@ SURFACE_HASHES = {
     "assets/branding/website/midwest24-logo-light.png": "c28414714c2b4cb539e755e6a169efd8fcdb46fa56fd09a7edffd6e2dd0eecb1",
 }
 
+INTERNAL_LAUNCHER_HASHES = {
+    "assets/branding/logos/midwest24-core-manual-icon.png": "b7baa0bbe8879e0de33d2deb429279bc4c68d73030d1b02182ea73dc7166b2cc",
+}
+
 
 def digest(path: Path) -> str:
     h = hashlib.sha256()
@@ -229,6 +233,7 @@ def main() -> None:
     for relative, expected_hash in {
         **PRODUCT_HASHES,
         **SURFACE_HASHES,
+        **INTERNAL_LAUNCHER_HASHES,
     }.items():
         path = ROOT / relative
 
@@ -243,6 +248,22 @@ def main() -> None:
                 "approved product asset "
                 f"hash changed: {relative}"
             )
+
+    manual_favicons = branding / "favicons" / "manual"
+    for filename, expected_size in PNG_SIZES.items():
+        path = manual_favicons / filename
+        if not path.is_file():
+            fail(f"Manual browser package is missing {path.relative_to(ROOT)}")
+        with Image.open(path) as image:
+            if image.size != expected_size:
+                fail(
+                    f"Manual browser derivative {filename} must be "
+                    f"{expected_size[0]} x {expected_size[1]}; found {image.size}"
+                )
+    if not (manual_favicons / "favicon.ico").is_file():
+        fail("Manual browser package is missing favicon.ico")
+    if not (manual_favicons / "site.webmanifest").is_file():
+        fail("Manual browser package is missing site.webmanifest")
 
     identity_background = (
         branding

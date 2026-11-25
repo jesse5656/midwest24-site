@@ -103,7 +103,7 @@
     {
       "access": {
         "application_id": "12b4d5db-9161-404e-8367-8683c50a03c5",
-        "application_name": "Midwest24 Staff Manual",
+        "application_name": "Midwest24 Core Manual",
         "mode": "exact"
       },
       "dns": {
@@ -115,14 +115,14 @@
       "hostname": "manual.midwest24.com",
       "lifecycle": "active",
       "manual": {
-        "path": "00-Overview/introduction.md",
+        "path": "README.md",
         "repository": "mwg-ops-manual"
       },
       "notes": [
         "Published from mwg-ops-manual commit 8b0f159 on 2026-11-25 as Worker version 3cd6c402-ccf7-46e0-882c-8979030c868e.",
         "Custom domain, active deployment, signed-out Access redirect, and disabled workers.dev and preview routes were live-verified; authenticated page-content acceptance remains pending."
       ],
-      "product": "Midwest24 Staff Manual",
+      "product": "Midwest24 Core Manual",
       "publication": {
         "kind": "cloudflare_worker"
       },

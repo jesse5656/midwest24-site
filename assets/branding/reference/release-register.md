@@ -38,6 +38,7 @@ Reference: `midwest24-core-launcher-family-approved-2026-10-29.png`
 | Records, 2026-11-05 | `../logos/midwest24-core-records-icon.png` | `c13b295eb1dfb5ea478be496e65ed7a817553e9d8fe897b651b8ada3617993dd` | `midwest24-core-launcher-family-records-review-20261105.png` |
 | Curriculum, 2026-11-20 | `../logos/midwest24-core-curriculum-icon.png` | `cd980ca1173d4e9d6c80bd0fb9ae0c9d6844fcfbdc2cfced25d6ca76f16ee667` | `midwest24-core-launcher-family-curriculum-review-20261120.png` |
 | Identity approved replacement, 2026-11-20 | `../logos/midwest24-core-identity-icon.png` | `2fed62beecd4abd71a6d111224921f3b3120c86cce1510c13d7f52e6b6314f4b` | User approved supplied artwork; complete eight-product contact sheet reviewed against the approved 2026-10-29 family |
+| Manual, 2026-11-25 | `../logos/midwest24-core-manual-icon.png` | `b7baa0bbe8879e0de33d2deb429279bc4c68d73030d1b02182ea73dc7166b2cc` | `midwest24-core-launcher-family-manual-review-20261125.png` |
 
 Historical dated URLs may remain in deployed systems until each consumer is
 verified on its canonical `logos/` URL. Do not delete a deployed historical

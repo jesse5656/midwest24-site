@@ -28,7 +28,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 | `files.midwest24.com` | Midwest24 Core Files | file browser | active | cloudflare_tunnel → `http://192.168.86.150:30334` | filebrowser-quantum (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site | `04-Identity/sso.md` |
 | `git.midwest24.com` | Midwest24 Core Code | source control | active | cloudflare_tunnel → `http://192.168.86.150:30142` | forgejo (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site | unassigned |
 | `institute.midwest24.com` | Midwest24 Core Institute | knowledge base | active | cloudflare_tunnel → `http://192.168.86.150:30380` | russow-institute-wiki (RUNNING) | exact: Russow Institute — Internal | midwest24-site | unassigned |
-| `manual.midwest24.com` | Midwest24 Staff Manual | staff documentation | active | cloudflare_worker | midwest24-staff-manual (active) | exact: Midwest24 Staff Manual | mwg-ops-manual | `00-Overview/introduction.md` |
+| `manual.midwest24.com` | Midwest24 Core Manual | staff documentation | active | cloudflare_worker | midwest24-staff-manual (active) | exact: Midwest24 Core Manual | mwg-ops-manual | `README.md` |
 | `midwest24.com` | Midwest24 public site | public website | active | cloudflare_worker | midwest24-site-worker (active) | public | midwest24-site | unassigned |
 | `nexus.midwest24.com` | Midwest24 Core Nexus | reserved product identity | reserved | none | none (reserved) | none | mwg-platform | unassigned |
 | `notes.midwest24.com` | Midwest24 Core Notes | notes server | active | cloudflare_tunnel → `http://192.168.86.150:30106` | joplin (RUNNING) | exact: Midwest24 Core Notes | midwest24-site / `scripts/identity` | `05-Applications/joplin.md` |

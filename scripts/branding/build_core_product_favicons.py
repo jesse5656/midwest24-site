@@ -25,6 +25,15 @@ PNG_SIZES = {
     "android-chrome-512x512.png": 512,
 }
 
+INTERNAL_BROWSER_TARGETS = [
+    {
+        "product_name": "Midwest24 Core Manual",
+        "hostname": "manual.midwest24.com",
+        "icon": "assets/branding/logos/midwest24-core-manual-icon.png",
+        "favicon_dir": "assets/branding/favicons/manual",
+    },
+]
+
 
 def fit_icon(
     source: Image.Image,
@@ -172,8 +181,9 @@ def main() -> None:
     )
 
     products = data["products"]
+    browser_targets = products + INTERNAL_BROWSER_TARGETS
 
-    for product in products:
+    for product in browser_targets:
         source_path = (
             ROOT
             / product["icon"]

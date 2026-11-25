@@ -24,6 +24,7 @@ ICON_BY_SLUG = {
     "m24-core-drive": "midwest24-core-drive-icon.png",
     "m24-core-enterprise": "midwest24-core-enterprise-icon.png",
     "m24-core-institute": "midwest24-core-institute-icon.png",
+    "m24-core-manual": "midwest24-core-manual-icon.png",
     "m24-core-photos": "midwest24-core-photos-icon.png",
     "m24-core-sign": "midwest24-core-sign-icon.png",
     "m24-core-vault": "midwest24-core-vault-icon.png",

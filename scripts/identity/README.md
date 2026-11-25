@@ -72,3 +72,13 @@ Cloudflare and Authentik admission do not create local Joplin users. Native
 Joplin desktop or mobile synchronization also cannot be declared operational
 from a successful browser redirect; test the installed client path separately
 before documenting it as supported.
+
+## Manual access
+
+`configure_authentik_manual_access.py` creates the **Manual** launcher for the
+existing `manual.midwest24.com` service. Its scope mirrors the exact-host
+Cloudflare Access policy: Jesse is the only authorized identity. The script
+creates no provider and changes no Cloudflare policy. It verifies the public
+canonical icon before changing Authentik, writes a dated rollback record under
+the mounted `/templates` directory, and tests the resulting policy engine for
+every active identity.

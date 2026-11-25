@@ -208,6 +208,8 @@ The Authentik application library also has ten internal application marks:
 - Curriculum — open book, three-stage learning path, and advancement arrow;
   used by the protected Moodle-mirrored reading site at
   `curriculum.midwest24.com`
+- Manual — closed bound handbook; used by the protected operations manual at
+  `manual.midwest24.com`
 
 They live in `assets/branding/logos/` as `midwest24-core-<name>-icon.png` and
 use the approved Core-family shield construction: dimensional navy edge, smooth
