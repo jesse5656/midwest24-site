@@ -60,7 +60,6 @@ expected_application = {
     "session_duration": "24h",
     "allowed_idps": [IDP],
     "auto_redirect_to_identity": True,
-    "allow_authenticate_via_warp": False,
     "app_launcher_visible": True,
 }
 actual_application = {key: before.get(key) for key in expected_application}
@@ -101,7 +100,6 @@ if changed:
         "session_duration": "24h",
         "allowed_idps": [IDP],
         "auto_redirect_to_identity": True,
-        "allow_authenticate_via_warp": False,
         "app_launcher_visible": True,
     })
 
