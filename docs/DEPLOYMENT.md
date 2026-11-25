@@ -23,8 +23,10 @@ upload does not prove that the public asset boundary is safe.
 
 ## Coaching Companion homepage boundary
 
-The root `index.html` is the public Midwest24 Coaching Companion overview. It
-describes the intended athlete-owned practice loop, competition preparation,
+The root `index.html` remains the Midwest24 Core public homepage. The
+`coaching-companion/index.html` page is the public Midwest24 Coaching Companion
+overview, available at `https://midwest24.com/coaching-companion/`. It describes
+the intended athlete-owned practice loop, competition preparation,
 offline-first direction, privacy boundary, and audience roles. It is not a
 sign-in screen, app specification, or enrollment workflow.
 
@@ -34,10 +36,11 @@ injury clearance are live. It also has no sign-up or interest form. Verify any
 future product behavior in the Coaching Companion implementation and its
 canonical operations manual before changing this language.
 
-When reviewing a homepage change, check the public page at phone and desktop
-widths, confirm that the availability section still distinguishes planned or
-unverified behavior from live behavior, and confirm that legal links remain
-reachable. A local preview or a saved source file is not a hosted publication.
+When reviewing a homepage change, check both the root homepage and the Coaching
+Companion route at phone and desktop widths. Confirm that the Coaching
+Companion availability section still distinguishes planned or unverified
+behavior from live behavior, and confirm that legal links remain reachable. A
+local preview or a saved source file is not a hosted publication.
 
 ## Pre-deployment validation
 
