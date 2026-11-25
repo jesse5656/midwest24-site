@@ -113,14 +113,20 @@
         "type": "AAAA"
       },
       "hostname": "manual.midwest24.com",
+      "identity_application": {
+        "application_id": "ba317eba-8e0c-4622-a185-162a1bd95de0",
+        "authorized_scope": "jesse@midwest24.com only",
+        "name": "Manual",
+        "slug": "m24-core-manual"
+      },
       "lifecycle": "active",
       "manual": {
         "path": "README.md",
         "repository": "mwg-ops-manual"
       },
       "notes": [
-        "Published from mwg-ops-manual commit 8b0f159 on 2026-11-25 as Worker version 3cd6c402-ccf7-46e0-882c-8979030c868e.",
-        "Custom domain, active deployment, signed-out Access redirect, and disabled workers.dev and preview routes were live-verified; authenticated page-content acceptance remains pending."
+        "Published from mwg-ops-manual commit 6d1a0f7 on 2026-11-25 as Worker version 51e7396c-eb13-44b4-bec2-a72249f51073.",
+        "The live Access label, canonical icon hash, Authentik launcher fields, and Jesse-only policy-engine result were verified; authenticated manual page-content acceptance remains pending."
       ],
       "product": "Midwest24 Core Manual",
       "publication": {
@@ -1074,7 +1080,7 @@
       "verification": "declared"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-25T21:37:17Z",
+  "last_live_reconciliation_utc": "2026-11-25T22:00:27Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
