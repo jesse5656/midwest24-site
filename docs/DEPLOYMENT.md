@@ -9,6 +9,8 @@ the repository checkout using the static-assets binding configured in
 
 `worker.js`, `wrangler.toml`, and `.assetsignore` are required release files.
 Do not deploy from this repository without them.
+Keep `assets.run_worker_first = true`; otherwise static responses bypass the
+Worker and its redirects, method restrictions, and security headers.
 
 ## Public asset boundary
 
