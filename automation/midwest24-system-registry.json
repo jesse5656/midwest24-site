@@ -1155,10 +1155,11 @@
       },
       "notes": [
         "mwg-pc and phones on the home static IPv4 use the governed single-address bypass; other networks require the administrator identity policy.",
-        "TrueNAS certificate ID 9 covers admin.midwest24.com; Cloudflare Tunnel version 79 requires origin TLS verification and expects that hostname.",
+        "TrueNAS certificate ID 10 covers admin.midwest24.com; Cloudflare Tunnel requires origin TLS verification and expects that hostname.",
+        "Certificate ID 9 was revoked at Cloudflare and deleted from TrueNAS after its private key was exposed during an administrator diagnostic.",
         "The retired admin.midwestguard.net DNS record, Access application, and tunnel route are absent.",
         "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds.",
-        "The Android phone still lost the tunneled Web UI session after those timeout increases; routine phone administration uses the private Tailscale HTTPS route recorded in private_routes."
+        "Live middleware evidence confirmed that Android loses the direct Web UI session when its browser WebSocket is suspended through either Cloudflare or Tailscale; TrueNAS Connect over Tailscale is the primary phone-management path."
       ],
       "product": "TrueNAS Goldeye Administration",
       "publication": {
@@ -1179,7 +1180,7 @@
       "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-26T15:28:00Z",
+  "last_live_reconciliation_utc": "2026-11-26T15:56:10Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
@@ -1221,7 +1222,7 @@
       "origin": "https://192.168.86.150:443",
       "access": "approved tailnet membership plus the TrueNAS local administrator account",
       "state": "active",
-      "verification": "HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; phone app-switch acceptance pending"
+      "verification": "HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; direct Android session closed 12 seconds after browser suspension, so this is a fallback route"
     }
   ],
   "infrastructure_services": [
@@ -1234,6 +1235,16 @@
       "state": "RUNNING",
       "verification": "global runner online; completed governance, validation, and enterprise release-gate jobs passed on 2026-11-26",
       "manual": "100-Release-Management/forgejo-actions-runner.md"
+    },
+    {
+      "service": "TrueNAS Connect",
+      "platform": "TrueNAS hosted management with local Goldeye agent",
+      "runtime": "tn_connect",
+      "scope": "owner administration and monitoring for TrueNAS Goldeye",
+      "security_boundary": "existing TrueNAS Connect account plus Midwest24 Tailscale for full local management; remote access without VPN is limited",
+      "state": "CONFIGURED",
+      "verification": "service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised on 2026-11-26; physical-phone reconnect acceptance pending",
+      "manual": "02-Infrastructure/truenas-goldeye.md"
     }
   ]
 }

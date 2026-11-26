@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-26T15:28:00Z**
+Live reconciliation: **2026-11-26T15:56:10Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -54,11 +54,12 @@ reconciliation time; it does not replace a signed-in acceptance test.
 
 ## Private administration routes
 
-- `https://truenas.tail6ad495.ts.net:8443` — TrueNAS Goldeye Administration; network: Midwest24 Tailscale tailnet; origin: `https://192.168.86.150:443`; access: approved tailnet membership plus the TrueNAS local administrator account; state: active; verification: HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; phone app-switch acceptance pending
+- `https://truenas.tail6ad495.ts.net:8443` — TrueNAS Goldeye Administration; network: Midwest24 Tailscale tailnet; origin: `https://192.168.86.150:443`; access: approved tailnet membership plus the TrueNAS local administrator account; state: active; verification: HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; direct Android session closed 12 seconds after browser suspension, so this is a fallback route
 
 ## Internal infrastructure services
 
 - **Forgejo Actions runner** — platform: TrueNAS SCALE community application; runtime: `forgejo-runner`; scope: global Forgejo instance; all current and future repositories; security boundary: trusted Midwest24 workflows only; approved Docker socket access; no host network or published ports; state: RUNNING; verification: global runner online; completed governance, validation, and enterprise release-gate jobs passed on 2026-11-26; manual: `100-Release-Management/forgejo-actions-runner.md`
+- **TrueNAS Connect** — platform: TrueNAS hosted management with local Goldeye agent; runtime: `tn_connect`; scope: owner administration and monitoring for TrueNAS Goldeye; security boundary: existing TrueNAS Connect account plus Midwest24 Tailscale for full local management; remote access without VPN is limited; state: CONFIGURED; verification: service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised on 2026-11-26; physical-phone reconnect acceptance pending; manual: `02-Infrastructure/truenas-goldeye.md`
 
 ## Domain-level services
 
