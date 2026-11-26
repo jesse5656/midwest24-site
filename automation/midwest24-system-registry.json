@@ -1159,7 +1159,7 @@
         "Certificate ID 9 was revoked at Cloudflare and deleted from TrueNAS after its private key was exposed during an administrator diagnostic.",
         "The retired admin.midwestguard.net DNS record, Access application, and tunnel route are absent.",
         "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds.",
-        "Live middleware evidence confirmed that Android loses the direct Web UI session when its browser WebSocket is suspended through either Cloudflare or Tailscale; TrueNAS Connect over Tailscale is the primary phone-management path."
+        "Live middleware evidence confirmed that Android loses the direct Web UI session when its browser WebSocket is suspended through either Cloudflare or Tailscale; TrueNAS Connect over the approved Tailscale subnet is the planned primary phone-management path, with phone reconnect acceptance pending."
       ],
       "product": "TrueNAS Goldeye Administration",
       "publication": {
@@ -1243,7 +1243,7 @@
       "scope": "owner administration and monitoring for TrueNAS Goldeye",
       "security_boundary": "existing TrueNAS Connect account plus Midwest24 Tailscale for full local management; remote access without VPN is limited",
       "state": "CONFIGURED",
-      "verification": "service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised on 2026-11-26; physical-phone reconnect acceptance pending",
+      "verification": "service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised, approved, and present in both AllowedIPs and PrimaryRoutes on 2026-11-26; physical-phone keyring reconnect and background-return acceptance pending",
       "manual": "02-Infrastructure/truenas-goldeye.md"
     }
   ]
