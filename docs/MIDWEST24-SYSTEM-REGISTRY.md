@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-26T13:51:14Z**
+Live reconciliation: **2026-11-26T14:11:51Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -63,7 +63,6 @@ reconciliation time; it does not replace a signed-in acceptance test.
 - **MEDIUM:** The old branding registry covers eight products and is not a system topology authority. It remains the artwork authority and now points to this registry for deployment state.
 - **LOW:** api.coaching.midwest24.com duplicates api-coaching.midwest24.com and relies only on wildcard Access; decide whether to retire the compatibility alias.
 - **LOW:** Several active services have no dedicated implementation repository; their current governance home is midwest24-site and the operating manual.
-- **LOW:** admin.midwestguard.net still has an inert DNS record in the legacy zone; its Access application and tunnel route are absent and the hostname returns HTTP 404. Delete the DNS record through an authorized legacy-zone session.
 
 ## Evidence sources
 
