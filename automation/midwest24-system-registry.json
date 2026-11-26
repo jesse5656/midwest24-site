@@ -35,6 +35,10 @@
     {
       "severity": "low",
       "text": "Several active services have no dedicated implementation repository; their current governance home is midwest24-site and the operating manual."
+    },
+    {
+      "severity": "low",
+      "text": "admin.midwestguard.net still has an inert DNS record in the legacy zone; its Access application and tunnel route are absent and the hostname returns HTTP 404. Delete the DNS record through an authorized legacy-zone session."
     }
   ],
   "hostnames": [
@@ -1129,9 +1133,55 @@
         "state": "reserved"
       },
       "verification": "declared"
+    },
+    {
+      "access": {
+        "application_id": "d51e851c-4d23-4d2c-839f-376396399c92",
+        "application_name": "TrueNAS",
+        "authorized_scope": "home static IPv4 bypass or Jesse administrator identity",
+        "mode": "exact"
+      },
+      "application_authentication": {
+        "mode": "local administrator account",
+        "provider": "TrueNAS"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "admin.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "02-Infrastructure/truenas-goldeye.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "mwg-pc and phones on the home static IPv4 use the governed single-address bypass; other networks require the administrator identity policy.",
+        "The tunnel preserves the pre-existing noTLSVerify origin exception because the active TrueNAS certificate does not cover admin.midwest24.com.",
+        "admin.midwestguard.net has no Access application or tunnel route and returned HTTP 404 after cutover; its inert DNS record remains pending deletion by a legacy-zone administrator."
+      ],
+      "product": "TrueNAS Goldeye Administration",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "https://192.168.86.150:443",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "scripts/system"
+      },
+      "role": "owner-only storage and application administration",
+      "runtime": {
+        "application": "truenas-webui",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-26T08:01:47Z",
+  "last_live_reconciliation_utc": "2026-11-26T13:51:14Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
