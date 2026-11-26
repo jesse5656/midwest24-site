@@ -215,6 +215,8 @@ def main() -> None:
         "midwest24-core-coaching-logo.png",
         "midwest24-core-enterprise-logo-light.png",
         "midwest24-core-identity-login-logo.svg",
+        "midwest24-core-systems-logo-light.png",
+        "midwest24-core-systems-logo.png",
         "midwest24-core-products.json",
     }
     actual_product_files = {

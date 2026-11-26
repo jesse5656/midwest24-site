@@ -70,6 +70,16 @@ Record the Worker version identifier returned by Wrangler.
 Verify all of the following after deployment:
 
 - `https://midwest24.com/` returns the intended HTML.
+- `https://midwest24.com/coaching-companion` redirects to the canonical
+  `https://midwest24.com/coaching-companion/` route.
+- `https://midwest24.com/coaching-companion/` returns the Coaching Companion
+  page and uses that URL as its canonical URL.
+- The Coaching Companion route accepts `GET` and `HEAD`; confirm an unsupported
+  method receives `405` with `Allow: GET, HEAD` before treating the connection
+  as hardened.
+- The Coaching Companion response includes the documented security headers:
+  Content-Security-Policy, X-Content-Type-Options, X-Frame-Options,
+  Referrer-Policy, and Permissions-Policy.
 - Every changed public asset returns successfully and matches its local
   SHA-256 digest.
 - Replaced paths return `404` after all consumers use the new canonical path.

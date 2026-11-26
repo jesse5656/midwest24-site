@@ -3,22 +3,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.querySelector(".main-nav");
 
   if (navToggle && mainNav) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+    const setNav = (open) => {
+      mainNav.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
       navToggle.setAttribute(
         "aria-label",
-        isOpen ? "Close navigation" : "Open navigation",
+        open ? "Close navigation" : "Open navigation",
       );
-    });
+    };
 
+    navToggle.addEventListener("click", () => setNav(!mainNav.classList.contains("is-open")));
     mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.setAttribute("aria-label", "Open navigation");
-      });
+      link.addEventListener("click", () => setNav(false));
     });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") setNav(false); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 940) setNav(false); });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
