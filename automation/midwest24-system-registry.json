@@ -1157,7 +1157,8 @@
         "mwg-pc and phones on the home static IPv4 use the governed single-address bypass; other networks require the administrator identity policy.",
         "TrueNAS certificate ID 9 covers admin.midwest24.com; Cloudflare Tunnel version 79 requires origin TLS verification and expects that hostname.",
         "The retired admin.midwestguard.net DNS record, Access application, and tunnel route are absent.",
-        "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds."
+        "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds.",
+        "The Android phone still lost the tunneled Web UI session after those timeout increases; routine phone administration uses the private Tailscale HTTPS route recorded in private_routes."
       ],
       "product": "TrueNAS Goldeye Administration",
       "publication": {
@@ -1178,7 +1179,7 @@
       "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-26T14:29:24Z",
+  "last_live_reconciliation_utc": "2026-11-26T14:50:19Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
@@ -1210,6 +1211,17 @@
       "name": "MIDWEST24 Master Protection",
       "pattern": "*.midwest24.com",
       "purpose": "default Cloudflare Access boundary when no more-specific hostname or path application applies"
+    }
+  ],
+  "private_routes": [
+    {
+      "endpoint": "https://truenas.tail6ad495.ts.net:8443",
+      "product": "TrueNAS Goldeye Administration",
+      "network": "Midwest24 Tailscale tailnet",
+      "origin": "https://192.168.86.150:443",
+      "access": "approved tailnet membership plus the TrueNAS local administrator account",
+      "state": "active",
+      "verification": "HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; phone app-switch acceptance pending"
     }
   ]
 }

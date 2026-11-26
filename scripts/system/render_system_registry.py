@@ -54,6 +54,10 @@ def validate(data: dict) -> list[dict]:
             fail(f"path control references an unregistered hostname: {hostname}")
         if not control.get("path") or not control.get("application_id"):
             fail(f"incomplete path control for {hostname}")
+    for route in data.get("private_routes", []):
+        for required in ("endpoint", "product", "network", "origin", "access", "state", "verification"):
+            if not route.get(required):
+                fail(f"private route is missing {required}")
     return sorted(entries, key=lambda item: item["hostname"])
 
 
@@ -126,6 +130,19 @@ def render(data: dict, entries: list[dict]) -> str:
         lines.append(
             f"- `{control['hostname']}{control['path']}` — {control['name']} "
             f"(`{control['application_id']}`), lifecycle: {control['lifecycle']}"
+        )
+
+    lines.extend([
+        "",
+        "## Private administration routes",
+        "",
+    ])
+    for route in data.get("private_routes", []):
+        lines.append(
+            f"- `{route['endpoint']}` — {route['product']}; "
+            f"network: {route['network']}; origin: `{route['origin']}`; "
+            f"access: {route['access']}; state: {route['state']}; "
+            f"verification: {route['verification']}"
         )
 
     lines.extend([

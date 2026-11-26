@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-26T14:29:24Z**
+Live reconciliation: **2026-11-26T14:50:19Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -51,6 +51,10 @@ reconciliation time; it does not replace a signed-in acceptance test.
 - `command.midwest24.com/api/v1/Lead*` — Midwest24 Core Command — Website Lead API (`ced8d6e2-90ee-4eb5-b078-48873f4489b4`), lifecycle: retired
 - `enterprise.midwest24.com/enterprise-poc/control/website-lead*` — Midwest24 Core Enterprise — Website Intake (`fc49c852-8076-4566-b17b-5abf7c41652d`), lifecycle: active
 - `photos.midwest24.com/api/*` — Immich Mobile API (`b9646c96-441e-4383-aef4-c64f35affd77`), lifecycle: active
+
+## Private administration routes
+
+- `https://truenas.tail6ad495.ts.net:8443` — TrueNAS Goldeye Administration; network: Midwest24 Tailscale tailnet; origin: `https://192.168.86.150:443`; access: approved tailnet membership plus the TrueNAS local administrator account; state: active; verification: HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; phone app-switch acceptance pending
 
 ## Domain-level services
 
