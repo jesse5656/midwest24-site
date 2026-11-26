@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-25T22:00:27Z**
+Live reconciliation: **2026-11-26T08:01:47Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -40,6 +40,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 | `sign.midwest24.com` | Midwest24 Core Documents | electronic signature | degraded | cloudflare_tunnel → `http://documenso:3000` | midwest24-document-services (CRASHED) | wildcard: MIDWEST24 Master Protection | mwg-ofbiz | `05-Applications/documenso.md` |
 | `sync-drive.midwest24.com` | Midwest24 Core Drive native sync | client endpoint | active | cloudflare_tunnel → `http://192.168.86.150:30027` | nextcloud (RUNNING) | exact: Midwest24 Core Drive Native Sync | midwest24-site / `scripts/identity` | `05-Applications/nextcloud.md` |
 | `sync-records.midwest24.com` | Midwest24 Core Records mobile intake | client endpoint | active | cloudflare_tunnel → `http://m24-paperless-mobile-intake:8080` | paperless-ngx (RUNNING) | exact: Midwest24 Core Records Mobile Intake | financial-records | `05-Applications/midwest24-core-records.md` |
+| `systems.midwest24.com` | Midwest24 Core Systems | owner-only systems administration | active | cloudflare_tunnel → `http://192.168.86.150:30258` | arcane (RUNNING) | exact: Midwest24 Core Systems; app: local administrator account via Midwest24 Core Systems | midwest24-site / `scripts/system` | `05-Applications/midwest24-core-coaching.md` |
 | `vault.midwest24.com` | Midwest24 Core Vault | password manager | active | cloudflare_tunnel → `http://192.168.86.150:30032` | vaultwarden (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site | `04-Identity/vaultwarden.md` |
 | `www.midwest24.com` | Midwest24 public site alias | public website alias | active | cloudflare_worker | midwest24-site-worker (active) | public | midwest24-site | unassigned |
 

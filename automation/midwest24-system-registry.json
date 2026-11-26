@@ -40,6 +40,52 @@
   "hostnames": [
     {
       "access": {
+        "application_id": "885c2320-1fc1-4b69-819d-06c07e639bbc",
+        "application_name": "Midwest24 Core Systems",
+        "authorized_scope": "jesse@midwest24.com only",
+        "mode": "exact"
+      },
+      "application_authentication": {
+        "mode": "local administrator account",
+        "provider": "Midwest24 Core Systems"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "systems.midwest24.com",
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-coaching.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "The operator-facing name is Midwest24 Core Systems; Arcane 3.1.1 is the underlying open-source container-management software.",
+        "Cloudflare Access and the application login are both required. The service is not exposed as an unauthenticated public application.",
+        "Cloudflare Mesh remains uninstalled because the approved automation credential lacks the Zero Trust Write permission required to inspect and create the safe Mesh device profile."
+      ],
+      "product": "Midwest24 Core Systems",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30258",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-site",
+        "path": "scripts/system"
+      },
+      "role": "owner-only systems administration",
+      "runtime": {
+        "application": "arcane",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
         "mode": "public"
       },
       "dns": {
@@ -1085,7 +1131,7 @@
       "verification": "declared"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-25T22:00:27Z",
+  "last_live_reconciliation_utc": "2026-11-26T08:01:47Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
