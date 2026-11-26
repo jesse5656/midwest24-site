@@ -1243,7 +1243,7 @@
       "scope": "owner administration and monitoring for TrueNAS Goldeye",
       "security_boundary": "existing TrueNAS Connect account plus Midwest24 Tailscale for full local management; remote access without VPN is limited",
       "state": "CONFIGURED",
-      "verification": "service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised, approved, and present in both AllowedIPs and PrimaryRoutes on 2026-11-26; physical-phone keyring reconnect and background-return acceptance pending",
+      "verification": "service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised, approved, and present in both AllowedIPs and PrimaryRoutes on 2026-11-26; physical-phone keyring reported ONLINE after approval; background-return acceptance pending",
       "manual": "02-Infrastructure/truenas-goldeye.md"
     }
   ]
