@@ -1156,7 +1156,8 @@
       "notes": [
         "mwg-pc and phones on the home static IPv4 use the governed single-address bypass; other networks require the administrator identity policy.",
         "TrueNAS certificate ID 9 covers admin.midwest24.com; Cloudflare Tunnel version 79 requires origin TLS verification and expects that hostname.",
-        "The retired admin.midwestguard.net DNS record, Access application, and tunnel route are absent."
+        "The retired admin.midwestguard.net DNS record, Access application, and tunnel route are absent.",
+        "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds."
       ],
       "product": "TrueNAS Goldeye Administration",
       "publication": {
@@ -1177,7 +1178,7 @@
       "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-26T14:11:51Z",
+  "last_live_reconciliation_utc": "2026-11-26T14:29:24Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
