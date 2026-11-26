@@ -1179,7 +1179,7 @@
       "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-26T14:50:19Z",
+  "last_live_reconciliation_utc": "2026-11-26T15:28:00Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
@@ -1222,6 +1222,18 @@
       "access": "approved tailnet membership plus the TrueNAS local administrator account",
       "state": "active",
       "verification": "HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; phone app-switch acceptance pending"
+    }
+  ],
+  "infrastructure_services": [
+    {
+      "service": "Forgejo Actions runner",
+      "platform": "TrueNAS SCALE community application",
+      "runtime": "forgejo-runner",
+      "scope": "global Forgejo instance; all current and future repositories",
+      "security_boundary": "trusted Midwest24 workflows only; approved Docker socket access; no host network or published ports",
+      "state": "RUNNING",
+      "verification": "global runner online; completed governance, validation, and enterprise release-gate jobs passed on 2026-11-26",
+      "manual": "100-Release-Management/forgejo-actions-runner.md"
     }
   ]
 }

@@ -58,6 +58,19 @@ def validate(data: dict) -> list[dict]:
         for required in ("endpoint", "product", "network", "origin", "access", "state", "verification"):
             if not route.get(required):
                 fail(f"private route is missing {required}")
+    for service in data.get("infrastructure_services", []):
+        for required in (
+            "service",
+            "platform",
+            "runtime",
+            "scope",
+            "security_boundary",
+            "state",
+            "verification",
+            "manual",
+        ):
+            if not service.get(required):
+                fail(f"infrastructure service is missing {required}")
     return sorted(entries, key=lambda item: item["hostname"])
 
 
@@ -143,6 +156,20 @@ def render(data: dict, entries: list[dict]) -> str:
             f"network: {route['network']}; origin: `{route['origin']}`; "
             f"access: {route['access']}; state: {route['state']}; "
             f"verification: {route['verification']}"
+        )
+
+    lines.extend([
+        "",
+        "## Internal infrastructure services",
+        "",
+    ])
+    for service in data.get("infrastructure_services", []):
+        lines.append(
+            f"- **{service['service']}** — platform: {service['platform']}; "
+            f"runtime: `{service['runtime']}`; scope: {service['scope']}; "
+            f"security boundary: {service['security_boundary']}; "
+            f"state: {service['state']}; verification: {service['verification']}; "
+            f"manual: `{service['manual']}`"
         )
 
     lines.extend([
