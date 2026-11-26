@@ -210,6 +210,9 @@ The Authentik application library also has ten internal application marks:
   `curriculum.midwest24.com`
 - Manual — closed bound handbook; used by the protected operations manual at
   `manual.midwest24.com`
+- Systems — three managed server controls; used by the owner-only
+  **Midwest24 Core Systems** administration console at
+  `systems.midwest24.com`
 
 They live in `assets/branding/logos/` as `midwest24-core-<name>-icon.png` and
 use the approved Core-family shield construction: dimensional navy edge, smooth
@@ -218,6 +221,13 @@ and a distinct white pictogram. They are launcher artwork
 only: they do not create public product identities, hostnames, wordmarks, or
 registry entries. Do not use the Identity or Enterprise mark as a placeholder
 for any of them.
+
+The Systems console uses `logos/midwest24-core-systems-icon.png` as its
+canonical launcher mark, `source/midwest24-core-systems-icon.svg` as its
+editable source, and the matching `products/midwest24-core-systems-logo*.png`
+lockups inside the application. The underlying open-source software name is
+retained only in technical and recovery documentation; the operator-facing
+application name is **Midwest24 Core Systems**.
 
 The latest approved launcher appearance is the
 [15-icon sheet approved October 29, 2026](reference/midwest24-core-launcher-family-approved-2026-10-29.png).

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Midwest24 Core Systems product logo source for dark backgrounds. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-label="Midwest24 Core Systems">
+  <image x="54" y="54" width="392" height="392" preserveAspectRatio="xMidYMid meet" xlink:href="../logos/midwest24-core-systems-icon.png" href="../logos/midwest24-core-systems-icon.png"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="500" y="204" font-size="38" font-weight="700" letter-spacing="7" fill="#22B8FF">MIDWEST24 CORE</text>
+    <text x="500" y="334" font-size="122" font-weight="700" letter-spacing="-2" fill="#FFFFFF">Systems</text>
+  </g>
+</svg>
