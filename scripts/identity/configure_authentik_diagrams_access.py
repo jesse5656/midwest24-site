@@ -21,7 +21,7 @@ from authentik.policies.models import PolicyBinding
 OWNER = "jesse@midwest24.com"
 SLUG = "m24-core-diagrams"
 NAME = "Diagrams"
-LAUNCH_URL = "https://diagrams.midwest24.com/"
+LAUNCH_URL = "https://diagrams.midwest24.com/library/"
 ICON_URL = "https://midwest24.com/assets/branding/logos/midwest24-core-diagrams-icon.png"
 ICON_SHA256 = "4302e279eb6043100bf3eef3b88740aeeccd1c1e9cf3c65ff9b2b619ed6f7584"
 BACKUP_DIR = Path("/templates")
@@ -67,7 +67,7 @@ with transaction.atomic():
             "policy_engine_mode": "any",
             "meta_launch_url": LAUNCH_URL,
             "meta_icon": ICON_URL,
-            "meta_description": "Jesse-only protected browser diagramming application.",
+            "meta_description": "Jesse-only protected diagram library with the Draw.io editor.",
         },
     )
     expected = {
@@ -80,8 +80,13 @@ with transaction.atomic():
     }
     actual = {key: getattr(application, key) for key in expected}
     actual["meta_icon"] = str(actual["meta_icon"])
-    if actual != expected:
+    previous = {**expected, "meta_launch_url": "https://diagrams.midwest24.com/"}
+    if actual not in (expected, previous):
         raise RuntimeError(f"Existing Diagrams launcher differs from the reviewed configuration: {actual}")
+    if actual == previous:
+        application.meta_launch_url = LAUNCH_URL
+        application.meta_description = "Jesse-only protected diagram library with the Draw.io editor."
+        application.save(update_fields=["meta_launch_url", "meta_description"])
 
     binding, _ = PolicyBinding.objects.get_or_create(
         target=application,
