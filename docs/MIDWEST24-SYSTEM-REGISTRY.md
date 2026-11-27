@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-27T16:35:00Z**
+Live reconciliation: **2026-11-27T16:53:30Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -23,6 +23,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 | `command.midwest24.com` | Midwest24 Core Command | retired CRM | retired | none | espocrm (STOPPED) | exact: Midwest24 Core Command | mwg-espocrm-customizations | `04-Identity/sso.md` |
 | `convert.midwest24.com` | Midwest24 Core Convert | file conversion | active | cloudflare_tunnel → `http://192.168.86.150:30140` | convertx (RUNNING) | wildcard: MIDWEST24 Master Protection | midwest24-site / `midwest24-core-convert` | unassigned |
 | `curriculum.midwest24.com` | Midwest24 Core Curriculum | published curriculum | active | cloudflare_tunnel → `http://midwest24-coaching-origin:8080` | midwest24-coaching (RUNNING) | exact: Midwest24 Curriculum Share | midwest24-site / `midwest24-coaching` | `05-Applications/midwest24-core-coaching.md` |
+| `diagrams.midwest24.com` | Midwest24 Core Diagrams | browser diagramming and flowchart creation | active | cloudflare_tunnel → `http://192.168.86.150:30090` | midwest24-diagrams (RUNNING) | exact: Midwest24 Core Diagrams | midwest24-diagrams | `05-Applications/midwest24-core-diagrams.md` |
 | `documents.midwest24.com` | Legacy Documents alias | retired hostname | retired | none | none (retired) | none | mwg-ofbiz | `04-Identity/sso.md` |
 | `drive.midwest24.com` | Midwest24 Core Drive | file collaboration | active | cloudflare_tunnel → `http://192.168.86.150:30027` | nextcloud (RUNNING) | exact: Midwest24 Core Drive Bypass | midwest24-site / `scripts/identity` | `05-Applications/nextcloud.md` |
 | `enterprise.midwest24.com` | Midwest24 Core Enterprise | ERP | active | cloudflare_tunnel → `http://192.168.86.150:30140` | mwg-ofbiz-poc (RUNNING) | exact: Midwest24 Core Enterprise | mwg-ofbiz | `10-Business/enterprise-user-manual/README.md` |

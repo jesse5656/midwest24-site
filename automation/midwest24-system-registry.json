@@ -378,6 +378,56 @@
     },
     {
       "access": {
+        "application_id": "5a5cd72c-18d4-4f3e-8c5d-947e4811ca8e",
+        "application_name": "Midwest24 Core Diagrams",
+        "authorized_scope": "jesse@midwest24.com only",
+        "identity_provider_id": "cb7848e5-636c-4465-9815-72a89e646594",
+        "identity_provider_name": "Midwest24 Core Identity",
+        "mode": "exact"
+      },
+      "dns": {
+        "proxied": true,
+        "state": "present",
+        "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com",
+        "type": "CNAME"
+      },
+      "hostname": "diagrams.midwest24.com",
+      "identity_application": {
+        "application_id": "3a605580-57bd-42ca-81c8-31bd60dff4f9",
+        "authorized_scope": "jesse@midwest24.com only",
+        "name": "Diagrams",
+        "slug": "m24-core-diagrams"
+      },
+      "lifecycle": "active",
+      "manual": {
+        "path": "05-Applications/midwest24-core-diagrams.md",
+        "repository": "mwg-ops-manual"
+      },
+      "notes": [
+        "The operator-facing name is Midwest24 Core Diagrams; Draw.io 32.7.7 is the underlying open-source application.",
+        "The service uses the TrueNAS community Draw.io chart 1.4.67 with host networking disabled and only HTTP port 30090 bound to 192.168.86.150.",
+        "Cloudflare Access and the Authentik launcher are Jesse-only. The launcher creates no provider or Draw.io account.",
+        "Draw.io has no server-side diagram library in this deployment; users must save important files to an approved destination before clearing browser data."
+      ],
+      "product": "Midwest24 Core Diagrams",
+      "publication": {
+        "kind": "cloudflare_tunnel",
+        "route": "http://192.168.86.150:30090",
+        "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"
+      },
+      "repository": {
+        "name": "midwest24-diagrams"
+      },
+      "role": "browser diagramming and flowchart creation",
+      "runtime": {
+        "application": "midwest24-diagrams",
+        "platform": "TrueNAS SCALE",
+        "state": "RUNNING"
+      },
+      "verification": "live_inventory"
+    },
+    {
+      "access": {
         "application_id": "0a8b17c2-ae02-49ed-b3a4-747ef11ca440",
         "application_name": "Midwest24 Core Coaching",
         "mode": "exact"
@@ -1185,7 +1235,7 @@
       "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-27T16:35:00Z",
+  "last_live_reconciliation_utc": "2026-11-27T16:53:30Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
