@@ -1214,7 +1214,8 @@
         "Cloudflare Access allows only the Midwest24 Core Identity provider, automatically redirects to it, and hides this fallback from the Cloudflare launcher; the two existing bypass and administrator policies are preserved.",
         "Authentik application m24-core-truenas is in the Private group, is authorized only for jesse@midwest24.com, and opens https://web.truenasconnect.net/ without granting a provider or TrueNAS role.",
         "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds.",
-        "Live middleware evidence confirmed that Android loses the direct Web UI session when its browser WebSocket is suspended through either Cloudflare or Tailscale; repeated phone acceptance on 2026-11-27 produced the same logout. TrueNAS Connect over the approved Tailscale subnet is the primary phone-management path, with background-return acceptance pending."
+        "TrueNAS 25.10.8 is affected by upstream defect NAS-143940: the client armed its default five-minute timer before the saved 86,400-second preference loaded. On 2026-11-27 an exact-match, reversible repair was bind-mounted over the affected Web UI asset; startup task ID 1 reapplies it after reboot and the obsolete token-generation rewrite was archived.",
+        "The active repaired JavaScript asset has SHA-256 18d0bdb24cf30462b32987c056426b3c813a224dfcd1e95c0449e673813621f0, passes JavaScript syntax validation, and is served by the local origin with cache revalidation. Direct Android background-and-return acceptance remains pending."
       ],
       "product": "TrueNAS Goldeye Administration",
       "publication": {
@@ -1277,7 +1278,7 @@
       "origin": "https://192.168.86.150:443",
       "access": "approved tailnet membership plus the TrueNAS local administrator account",
       "state": "active",
-      "verification": "HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; direct Android session closed 12 seconds after browser suspension, so this is a fallback route"
+      "verification": "HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; the shared TrueNAS 25.10 Web UI received the reversible NAS-143940 session repair on 2026-11-27; direct Android background-and-return acceptance remains pending"
     }
   ],
   "infrastructure_services": [

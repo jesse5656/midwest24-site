@@ -55,7 +55,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 
 ## Private administration routes
 
-- `https://truenas.tail6ad495.ts.net:8443` — TrueNAS Goldeye Administration; network: Midwest24 Tailscale tailnet; origin: `https://192.168.86.150:443`; access: approved tailnet membership plus the TrueNAS local administrator account; state: active; verification: HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; direct Android session closed 12 seconds after browser suspension, so this is a fallback route
+- `https://truenas.tail6ad495.ts.net:8443` — TrueNAS Goldeye Administration; network: Midwest24 Tailscale tailnet; origin: `https://192.168.86.150:443`; access: approved tailnet membership plus the TrueNAS local administrator account; state: active; verification: HTTP 302 to /ui/, browser-trusted certificate, and WebSocket 101 on 2026-11-26; the shared TrueNAS 25.10 Web UI received the reversible NAS-143940 session repair on 2026-11-27; direct Android background-and-return acceptance remains pending
 
 ## Internal infrastructure services
 
