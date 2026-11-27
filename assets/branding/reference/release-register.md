@@ -40,6 +40,7 @@ Reference: `midwest24-core-launcher-family-approved-2026-10-29.png`
 | Identity approved replacement, 2026-11-20 | `../logos/midwest24-core-identity-icon.png` | `2fed62beecd4abd71a6d111224921f3b3120c86cce1510c13d7f52e6b6314f4b` | User approved supplied artwork; complete eight-product contact sheet reviewed against the approved 2026-10-29 family |
 | Manual, 2026-11-25 | `../logos/midwest24-core-manual-icon.png` | `b7baa0bbe8879e0de33d2deb429279bc4c68d73030d1b02182ea73dc7166b2cc` | `midwest24-core-launcher-family-manual-review-20261125.png` |
 | Systems, 2026-11-26 | `../logos/midwest24-core-systems-icon.png` | `3286397c9001988dcd5a8a3fc3cf01cd5e2228fb4b519bb01230e9b9a2705162` | `midwest24-core-launcher-family-systems-review-20261126.png`; source-derived visual review against the complete current launcher family |
+| Diagrams, 2026-11-27 | `../logos/midwest24-core-diagrams-icon.png` | `4302e279eb6043100bf3eef3b88740aeeccd1c1e9cf3c65ff9b2b619ed6f7584` | `midwest24-core-launcher-family-diagrams-review-20261127.png`; generated against and reviewed with the complete approved launcher family |
 
 Historical dated URLs may remain in deployed systems until each consumer is
 verified on its canonical `logos/` URL. Do not delete a deployed historical

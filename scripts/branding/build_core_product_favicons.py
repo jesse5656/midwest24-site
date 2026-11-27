@@ -32,6 +32,12 @@ INTERNAL_BROWSER_TARGETS = [
         "icon": "assets/branding/logos/midwest24-core-manual-icon.png",
         "favicon_dir": "assets/branding/favicons/manual",
     },
+    {
+        "product_name": "Midwest24 Core Diagrams",
+        "hostname": "diagrams.midwest24.com",
+        "icon": "assets/branding/logos/midwest24-core-diagrams-icon.png",
+        "favicon_dir": "assets/branding/favicons/diagrams",
+    },
 ]
 
 

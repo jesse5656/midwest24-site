@@ -213,6 +213,8 @@ The Authentik application library also has ten internal application marks:
 - Systems — three managed server controls; used by the owner-only
   **Midwest24 Core Systems** administration console at
   `systems.midwest24.com`
+- Diagrams — three connected flowchart boxes with a directional connector;
+  used by the protected Draw.io application at `diagrams.midwest24.com`
 
 They live in `assets/branding/logos/` as `midwest24-core-<name>-icon.png` and
 use the approved Core-family shield construction: dimensional navy edge, smooth
@@ -228,6 +230,12 @@ editable source, and the matching `products/midwest24-core-systems-logo*.png`
 lockups inside the application. The underlying open-source software name is
 retained only in technical and recovery documentation; the operator-facing
 application name is **Midwest24 Core Systems**.
+
+The Diagrams application uses
+`logos/midwest24-core-diagrams-icon.png` as its canonical launcher mark. The
+reviewed generation input and provenance are retained under `source/`, and its
+browser derivatives are generated under `favicons/diagrams/`. Its flowchart
+pictogram is distinct from Board's columns and Automation's node network.
 
 The latest approved launcher appearance is the
 [15-icon sheet approved October 29, 2026](reference/midwest24-core-launcher-family-approved-2026-10-29.png).

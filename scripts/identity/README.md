@@ -112,3 +112,13 @@ when Android suspends Chrome. The launcher creates no provider and grants no
 TrueNAS role. The script verifies the canonical Systems icon, refuses a
 duplicate launch URL, retains a dated rollback record under `/templates`, and
 tests every active Authentik identity before completing.
+
+## Diagrams access
+
+`configure_authentik_diagrams_access.py` creates the **Diagrams** launcher in
+the Authentik **Private** group. It is visible only to Jesse and opens the
+Cloudflare-protected `diagrams.midwest24.com` Draw.io service. The launcher
+creates no provider and grants no Draw.io account or file-storage permission.
+The script verifies the canonical Diagrams icon, refuses a duplicate launch
+URL, retains a dated rollback record under `/templates`, and tests every active
+Authentik identity before completing.
