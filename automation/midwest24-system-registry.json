@@ -1134,7 +1134,10 @@
       "access": {
         "application_id": "d51e851c-4d23-4d2c-839f-376396399c92",
         "application_name": "TrueNAS",
-        "authorized_scope": "home static IPv4 bypass or Jesse administrator identity",
+        "authorized_scope": "home static IPv4 bypass or Jesse administrator identity through Midwest24 Core Identity",
+        "identity_provider_id": "cb7848e5-636c-4465-9815-72a89e646594",
+        "identity_provider_name": "Midwest24 Core Identity",
+        "launcher_visible": false,
         "mode": "exact"
       },
       "application_authentication": {
@@ -1158,8 +1161,10 @@
         "TrueNAS certificate ID 10 covers admin.midwest24.com; Cloudflare Tunnel requires origin TLS verification and expects that hostname.",
         "Certificate ID 9 was revoked at Cloudflare and deleted from TrueNAS after its private key was exposed during an administrator diagnostic.",
         "The retired admin.midwestguard.net DNS record, Access application, and tunnel route are absent.",
+        "Cloudflare Access allows only the Midwest24 Core Identity provider, automatically redirects to it, and hides this fallback from the Cloudflare launcher; the two existing bypass and administrator policies are preserved.",
+        "Authentik application m24-core-truenas is in the Private group, is authorized only for jesse@midwest24.com, and opens https://web.truenasconnect.net/ without granting a provider or TrueNAS role.",
         "Cloudflare Access application and administrator policy sessions are 24 hours; the truenas_admin Web UI inactivity timeout is 86,400 seconds.",
-        "Live middleware evidence confirmed that Android loses the direct Web UI session when its browser WebSocket is suspended through either Cloudflare or Tailscale; TrueNAS Connect over the approved Tailscale subnet is the planned primary phone-management path, with phone reconnect acceptance pending."
+        "Live middleware evidence confirmed that Android loses the direct Web UI session when its browser WebSocket is suspended through either Cloudflare or Tailscale; repeated phone acceptance on 2026-11-27 produced the same logout. TrueNAS Connect over the approved Tailscale subnet is the primary phone-management path, with background-return acceptance pending."
       ],
       "product": "TrueNAS Goldeye Administration",
       "publication": {
@@ -1180,7 +1185,7 @@
       "verification": "live_inventory"
     }
   ],
-  "last_live_reconciliation_utc": "2026-11-26T15:56:10Z",
+  "last_live_reconciliation_utc": "2026-11-27T16:35:00Z",
   "path_controls": [
     {
       "application_id": "ced8d6e2-90ee-4eb5-b078-48873f4489b4",
@@ -1245,6 +1250,16 @@
       "state": "CONFIGURED",
       "verification": "service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised, approved, and present in both AllowedIPs and PrimaryRoutes on 2026-11-26; physical-phone keyring reported ONLINE after approval; background-return acceptance pending",
       "manual": "02-Infrastructure/truenas-goldeye.md"
+    },
+    {
+      "service": "Authentik TrueNAS launcher",
+      "platform": "Midwest24 Core Identity",
+      "runtime": "m24-core-truenas",
+      "scope": "Jesse-only discovery of the phone-reliable TrueNAS management route",
+      "security_boundary": "direct user binding for jesse@midwest24.com; no group binding, provider, or TrueNAS role",
+      "state": "ACTIVE",
+      "verification": "live Authentik policy evaluation authorized exactly jesse@midwest24.com; canonical Systems icon hash matched; launch URL is https://web.truenasconnect.net/ on 2026-11-27",
+      "manual": "04-Identity/authentik.md"
     }
   ]
 }

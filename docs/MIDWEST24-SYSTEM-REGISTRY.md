@@ -3,7 +3,7 @@
 > Generated from `automation/midwest24-system-registry.json`. Edit the JSON and rerun
 > `python3 scripts/system/render_system_registry.py`; do not edit this page directly.
 
-Live reconciliation: **2026-11-26T15:56:10Z**
+Live reconciliation: **2026-11-27T16:35:00Z**
 
 This registry covers active, configured, degraded, retired, and reserved
 `midwest24.com` hostnames. It records topology and authority without storing
@@ -60,6 +60,7 @@ reconciliation time; it does not replace a signed-in acceptance test.
 
 - **Forgejo Actions runner** — platform: TrueNAS SCALE community application; runtime: `forgejo-runner`; scope: global Forgejo instance; all current and future repositories; security boundary: trusted Midwest24 workflows only; approved Docker socket access; no host network or published ports; state: RUNNING; verification: global runner online; completed governance, validation, and enterprise release-gate jobs passed on 2026-11-26; manual: `100-Release-Management/forgejo-actions-runner.md`
 - **TrueNAS Connect** — platform: TrueNAS hosted management with local Goldeye agent; runtime: `tn_connect`; scope: owner administration and monitoring for TrueNAS Goldeye; security boundary: existing TrueNAS Connect account plus Midwest24 Tailscale for full local management; remote access without VPN is limited; state: CONFIGURED; verification: service enabled, heartbeat configured, local address 192.168.86.150 advertised, and Tailscale subnet 192.168.86.0/24 advertised, approved, and present in both AllowedIPs and PrimaryRoutes on 2026-11-26; physical-phone keyring reported ONLINE after approval; background-return acceptance pending; manual: `02-Infrastructure/truenas-goldeye.md`
+- **Authentik TrueNAS launcher** — platform: Midwest24 Core Identity; runtime: `m24-core-truenas`; scope: Jesse-only discovery of the phone-reliable TrueNAS management route; security boundary: direct user binding for jesse@midwest24.com; no group binding, provider, or TrueNAS role; state: ACTIVE; verification: live Authentik policy evaluation authorized exactly jesse@midwest24.com; canonical Systems icon hash matched; launch URL is https://web.truenasconnect.net/ on 2026-11-27; manual: `04-Identity/authentik.md`
 
 ## Domain-level services
 

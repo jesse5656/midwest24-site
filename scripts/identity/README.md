@@ -102,3 +102,13 @@ application to **Midwest24 Core Manual** while requiring its application ID,
 hostname, identity provider, session duration, and Jesse-only policy to match
 the reviewed live state. It writes a permission-restricted rollback file before
 the name-only update and receives the saved scoped token on standard input.
+
+## TrueNAS administration access
+
+`configure_authentik_truenas_access.py` creates the **TrueNAS** launcher in the
+Authentik **Private** group. It is visible only to Jesse and opens TrueNAS
+Connect because the direct TrueNAS Web UI loses its authenticated WebSocket
+when Android suspends Chrome. The launcher creates no provider and grants no
+TrueNAS role. The script verifies the canonical Systems icon, refuses a
+duplicate launch URL, retains a dated rollback record under `/templates`, and
+tests every active Authentik identity before completing.

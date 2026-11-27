@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Midwest24 Core Mobile",
+  "status": "proposed",
+  "purpose": "Authenticate once with Midwest24 Core Identity and display only the applications authorized for the signed-in identity.",
+  "client": {
+    "framework": "Flutter",
+    "oidc_library": "flutter_appauth",
+    "token_storage": "flutter_secure_storage",
+    "authorization_flow": "authorization_code_pkce",
+    "browser_surface": "android_custom_tabs",
+    "embedded_webview_allowed": false
+  },
+  "identity": {
+    "provider": "Authentik",
+    "planned_client_name": "Midwest24 Core Mobile",
+    "client_type": "public",
+    "scopes": [
+      "openid",
+      "profile",
+      "email",
+      "offline_access"
+    ],
+    "client_secret_in_app": false
+  },
+  "catalog": {
+    "source": [
+      "automation/midwest24-system-registry.json",
+      "live Authentik authorization result"
+    ],
+    "fail_closed": true,
+    "owner_only_apps_visible_to_family": false
+  },
+  "truenas": {
+    "phone_launch_url": "https://web.truenasconnect.net/",
+    "network_path": "TrueNAS Connect over approved Tailscale subnet route",
+    "direct_web_ui_role": "fallback",
+    "reason": "The direct TrueNAS Web UI loses its WebSocket session when Android suspends Chrome."
+  },
+  "deployment": {
+    "source": "Forgejo",
+    "continuous_integration": "Forgejo Actions",
+    "registry": "private Forgejo container registry",
+    "container_management": "Arcane",
+    "runtime": "TrueNAS SCALE"
+  },
+  "prohibited": [
+    "embedded Authentik or Cloudflare credentials",
+    "shared bearer tokens between applications",
+    "bypassing application-specific authorization",
+    "broadening Family access",
+    "claiming unreleased behavior as operational"
+  ],
+  "documentation": "docs/proposals/MIDWEST24-CORE-MOBILE-LAUNCHER.md"
+}
