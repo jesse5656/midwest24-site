@@ -39,6 +39,26 @@
   ],
   "hostnames": [
     {
+      "hostname": "help-coaching.midwest24.com",
+      "product": "Midwest24 Coaching Help",
+      "role": "participant app instructions only",
+      "lifecycle": "active",
+      "access": {
+        "application_id": "311a9759-ebbf-4792-9033-bfeb898ae329",
+        "application_name": "Midwest24 Coaching Help",
+        "authorized_scope": "Midwest24 Core Coaching Participants",
+        "mode": "exact"
+      },
+      "application_authentication": {"mode": "Cloudflare Access with Coaching participant identity provider", "provider": "Midwest24 Core Identity"},
+      "dns": {"proxied": true, "state": "present", "target": "04104db5-d375-4fc3-8ac6-7d57e63e46a9.cfargotunnel.com", "type": "CNAME"},
+      "publication": {"kind": "cloudflare_tunnel", "route": "http://midwest24-coaching-help-origin:8080", "tunnel_id": "04104db5-d375-4fc3-8ac6-7d57e63e46a9"},
+      "repository": {"name": "midwest24-coaching", "path": "docs/help/app-user-guide.md"},
+      "manual": {"path": "05-Applications/midwest24-core-coaching.md", "repository": "mwg-ops-manual"},
+      "runtime": {"application": "midwest24-coaching-help", "platform": "TrueNAS SCALE", "state": "RUNNING"},
+      "verification": "origin_hash_verified_and_signed_out_redirect; signed_in_browser_pending",
+      "notes": ["Explicit file allowlist excludes internal curriculum drafts and administration notes.", "No host ports; connector validates Access JWT; no launcher tile created."]
+    },
+    {
       "access": {
         "application_id": "885c2320-1fc1-4b69-819d-06c07e639bbc",
         "application_name": "Midwest24 Core Systems",
