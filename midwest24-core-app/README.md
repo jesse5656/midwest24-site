@@ -54,3 +54,13 @@ grants. The client disables redirects and matches returned hosts against
 existing launcher destinations. An absent or unavailable endpoint uses the
 protected Enterprise browser fallback. No production entitlement endpoint is
 configured in this checkout.
+
+## Android App Bundle signing
+
+Keep the approved Play upload keystore outside the repository. On the release
+workstation, configure the ignored `android/key.properties` with `storeFile`,
+`storePassword`, `keyAlias` and `keyPassword`. Without this file the release
+bundle is unsigned. The debug signing key is only used for debug builds.
+Build the release with `flutter build appbundle --release --build-number <version-code>`
+and verify its signature against the registered upload certificate before
+submission.
