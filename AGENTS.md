@@ -1,3 +1,14 @@
+# Person-name display rule
+
+In Midwest24 user-facing screens, reports, menus, and instructions, identify
+people by their saved preferred or legal first **and last** names. Use account subjects and email
+addresses only as internal identifiers or when an email address is the actual
+contact information the user needs. Never turn the local part of an email
+address into a person's display name. If no trustworthy name is available,
+show "Full name needed" and request the missing first or last name
+through the proper profile workflow. In tests and examples, refer to Raymond,
+Wyatt, and Franklin (Franky) by name while preserving their existing IDs.
+
 # Forgejo API and pull-request requirement
 
 ## Forgejo API and pull-request procedure
