@@ -76,6 +76,10 @@ Verify all of the following after deployment:
   `https://midwest24.com/coaching-companion/` route.
 - `https://midwest24.com/coaching-companion/` returns the Coaching Companion
   page and uses that URL as its canonical URL.
+- `https://midwest24.com/blog/` returns the Midwest24 Journal index, and
+  `https://midwest24.com/blog/healthy-sleep-and-bedtime-calculator/` returns
+  the published article with its canonical URL, source links, and calculator
+  script.
 - The Coaching Companion route accepts `GET` and `HEAD`; confirm an unsupported
   method receives `405` with `Allow: GET, HEAD` before treating the connection
   as hardened.
