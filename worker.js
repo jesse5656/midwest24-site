@@ -7,6 +7,15 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    const marketingRedirects = new Map([
+      ["/b/sleep", "/blog/healthy-sleep-and-bedtime-calculator/"],
+    ]);
+    const marketingTarget = marketingRedirects.get(url.pathname);
+    if (marketingTarget) {
+      url.pathname = marketingTarget;
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (
       url.pathname.startsWith("/coaching-companion/") &&
       request.method !== "GET" &&

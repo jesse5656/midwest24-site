@@ -80,6 +80,8 @@ Verify all of the following after deployment:
   `https://midwest24.com/blog/healthy-sleep-and-bedtime-calculator/` returns
   the published article with its canonical URL, source links, and calculator
   script.
+- `https://midwest24.com/b/sleep` returns a permanent 301 to the article's
+  canonical path and preserves campaign query parameters.
 - The Coaching Companion route accepts `GET` and `HEAD`; confirm an unsupported
   method receives `405` with `Allow: GET, HEAD` before treating the connection
   as hardened.
