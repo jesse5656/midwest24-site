@@ -24,3 +24,7 @@ This project follows a simple chronological changelog.
 - Recovered approximately 1.7 TB on FastPool.
 - Established Google Drive staging workflow.
 - Standardized rclone and rsync architecture.
+
+## 2026-12-11
+
+- Add public Tailscale WebFinger discovery for the owner account and the verified Midwest24 Core VPN issuer. No client secret or authentication policy change.

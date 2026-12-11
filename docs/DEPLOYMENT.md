@@ -100,3 +100,26 @@ Verify all of the following after deployment:
   than claiming the Worker redirect was observed.
 
 Do not describe the release as verified live until these checks pass.
+
+
+## Tailscale WebFinger release check
+
+Run `node tests/webfinger.mjs` in addition to the existing branding and diff checks.
+The only accepted resource is `acct:jesse@midwest24.com`; unknown resources return
+404, missing/duplicate resources return 400, and unsupported methods return 405.
+GET and HEAD are supported. The public response contains no credential and uses
+`application/jrd+json`, no-store and CORS discovery headers. Optional rel filtering
+is honored. The existing website asset and redirect paths must still pass.
+
+Verify the public query at
+`https://midwest24.com/.well-known/webfinger?resource=acct%3Ajesse%40midwest24.com`.
+Compare its issuer exactly to the live Authentik discovery `issuer` at
+`https://auth.midwest24.com/application/o/midwest24-core-vpn/.well-known/openid-configuration`.
+Record Worker version, source SHA-256, commit and HTTP evidence. This server-only
+change has no installed-device artifact; device migration testing occurs after
+Tailscale Support's cutover. No browser visual change is involved.
+
+Rollback: redeploy the previous verified Worker version recorded before release.
+This removes discovery but does not undo Tailscale's identity-provider migration;
+after cutover coordinate identity rollback with Support rather than deleting keys.
+The canonical operator procedure is `mwg-ops-manual/04-Identity/authentik.md`.
