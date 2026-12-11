@@ -123,3 +123,15 @@ Rollback: redeploy the previous verified Worker version recorded before release.
 This removes discovery but does not undo Tailscale's identity-provider migration;
 after cutover coordinate identity rollback with Support rather than deleting keys.
 The canonical operator procedure is `mwg-ops-manual/04-Identity/authentik.md`.
+
+
+### WebFinger publication evidence — 2026-12-11
+
+- Implementation commit: c7ddcdd, pushed to Forgejo main.
+- Worker version: 7aa55205-5153-4bdc-a5a2-ad11a9ffe584; deployed and public HTTP verified.
+- worker.js SHA-256: 12d5e9cfbc4a0fcb7f9dcb21e6556f7cdd7d14c5f523035f459b3f042da2ef16.
+- Previous version for rollback: 7e9a1499-01b0-4277-9cef-b0b03c34d2ad.
+- Unit/regression checks, branding preflight, governance, diff checks and Wrangler dry run passed.
+- Public GET returned 200 with application/jrd+json and exact live Authentik issuer match; missing resource 400, unknown resource 404, POST 405.
+- Root, Coaching, Journal and sleep article bytes match release source and preserve security headers. Existing redirects, method restrictions, www redirect and representative private-path 404 checks passed.
+- Wrangler reported no static asset updates. Device checks not applicable to this server-only endpoint. Tailscale support submission and end-to-end migration login remain pending.
