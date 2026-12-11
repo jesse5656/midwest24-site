@@ -151,3 +151,10 @@ html[data-theme="dark"] a:focus-visible {
     box-shadow: 0 12px 30px rgba(0, 31, 77, 0.18);
   }
 }
+
+/* All Identity flow pages keep the configured Midwest24 footer text while
+ * hiding Authentik's built-in final credit. The 2026.11 component marks that
+ * credit as the final text item; do not hide the whole footer or support links. */
+ak-brand-links[name="flow-links"] li[data-track-name="end"][data-kind="text"] {
+  display: none !important;
+}
